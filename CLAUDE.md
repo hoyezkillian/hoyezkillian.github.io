@@ -26,4 +26,4 @@ Portfolio de Killian Hoyez, BTS SIO SISR à MyDigitalSchool Saint-Herblain, en r
 
 ## Design
 
-Thème sombre avec accent vert (`--green`), variante claire crème, très grands titres, cartes numérotées avec tags, grille réactive. Réutiliser les variables de `assets/site.css` plutôt que de nouvelles couleurs. Vérifier le rendu mobile et ordinateur portable.
+Thème sombre avec accent vert (`--green`), variante claire crème, très grands titres, cartes numérotées avec tags, grille réactive. Réutiliser les variables de `assets/site.css` plutôt que de nouvelles couleurs. Vérifier le rendu mobile et ordinateur portable, faire attention au user friendly (très important).
