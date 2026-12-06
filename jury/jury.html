@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#10110f">
+    <meta name="description" content="Vue rapide et imprimable du portfolio de Killian Hoyez, étudiant en BTS SIO option SISR : parcours, réalisations, compétences, veille et contact.">
+    <meta property="og:title" content="Vue Jury — Killian Hoyez">
+    <meta property="og:description" content="Présentation rapide du parcours, des réalisations et des compétences de Killian Hoyez, étudiant en BTS SIO option SISR.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:url" content="https://khoyez.me/jury/jury.html">
+    <title>Vue Jury — Killian Hoyez</title>
+    <link rel="stylesheet" href="jury.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#presentation">Aller au contenu</a>
+    <main class="document" id="contenu">
+      <header class="page-header">
+        <p class="eyebrow">Vue jury</p>
+        <p class="document-label">PORTFOLIO BTS SIO OPTION SISR · ÉPREUVE E5 · VUE RAPIDE JURY</p>
+        <h1 id="page-name">Killian Hoyez</h1>
+        <p class="subtitle" id="page-subtitle"></p>
+        <div class="page-actions">
+          <button class="button button-primary" id="print-page" type="button">Imprimer</button>
+          <a class="button" href="../index.html#accueil">Retour au portfolio</a>
+        </div>
+        <nav class="section-nav" aria-label="Navigation dans la Vue Jury">
+          <a href="#presentation">Présentation</a>
+          <a href="#parcours">Parcours</a>
+          <a href="#realisations">Réalisations</a>
+          <a href="#competences">Compétences</a>
+          <a href="#e5">Tableau de synthèse E5</a>
+          <a href="#veille">Veille technologique</a>
+          <a href="#formations">Formations</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#contact">CV et contact</a>
+        </nav>
+      </header>
+
+      <p class="load-error" id="load-error" role="alert" hidden></p>
+
+      <section class="document-section" id="presentation" aria-labelledby="presentation-title">
+        <h2 id="presentation-title">Présentation</h2>
+        <div class="attention-block">
+          <p class="block-title">À l'attention du jury et des recruteurs</p>
+          <p id="jury-location"></p>
+          <p id="jury-name"></p>
+          <p id="jury-formation"></p>
+          <div class="inline-links" id="jury-links"></div>
+          <p class="subject-line">Objet : présentation de mon parcours et de mon projet professionnel</p>
+        </div>
+        <div class="prose" id="about-copy"></div>
+        <p class="availability" id="availability"></p>
+      </section>
+
+      <section class="document-section" id="parcours" aria-labelledby="parcours-title">
+        <h2 id="parcours-title">Parcours</h2>
+        <div class="timeline" id="journey-list"></div>
+      </section>
+
+      <section class="document-section" id="realisations" aria-labelledby="realisations-title">
+        <h2 id="realisations-title">Réalisations</h2>
+        <h3 class="group-title">En formation</h3>
+        <div class="project-list" id="training-projects"></div>
+        <h3 class="group-title">Projets personnels</h3>
+        <div class="project-list" id="personal-projects"></div>
+      </section>
+
+      <section class="document-section" id="competences" aria-labelledby="competences-title">
+        <h2 id="competences-title">Compétences</h2>
+        <div class="skill-tables" id="skill-tables"></div>
+      </section>
+
+      <section class="document-section" id="e5" aria-labelledby="e5-title">
+        <h2 id="e5-title">Tableau de synthèse E5</h2>
+        <p id="e5-status"></p>
+        <p><a href="../e5/e5.html">Consulter la page E5 complète</a></p>
+      </section>
+
+      <section class="document-section" id="veille" aria-labelledby="veille-title">
+        <h2 id="veille-title">Veille technologique</h2>
+        <p id="watch-topic"></p>
+        <div class="journal-list" id="journal-list"></div>
+        <h3 class="group-title">Sources suivies</h3>
+        <div class="source-groups" id="watch-sources"></div>
+        <p><a href="../veille/veillePQC.html">Consulter la veille complète sur la cryptographie post-quantique</a></p>
+      </section>
+
+      <section class="document-section" id="formations" aria-labelledby="formations-title">
+        <h2 id="formations-title">Formations</h2>
+        <div class="education-list" id="education-list"></div>
+      </section>
+
+      <section class="document-section" id="certifications" aria-labelledby="certifications-title">
+        <h2 id="certifications-title">Certifications</h2>
+        <div id="certification-content"></div>
+      </section>
+
+      <section class="document-section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">CV et contact</h2>
+        <div id="contact-links"></div>
+      </section>
+    </main>
+
+    <div class="source-data" hidden aria-hidden="true">
+      <span id="experience-count"></span>
+      <div id="experience-stack"></div>
+    </div>
+    <script src="../parcours-professionnel/parcours-professionnel.js"></script>
+    <script src="jury.js"></script>
+  </body>
+</html>
