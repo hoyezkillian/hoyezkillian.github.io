@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#10110f">
+    <meta name="theme-color" content="#0b0b0a">
     <meta name="description" content="Vue rapide et imprimable du portfolio de Killian Hoyez, étudiant en BTS SIO option SISR : parcours, réalisations, compétences, veille et contact.">
     <meta property="og:title" content="Vue Jury — Killian Hoyez">
     <meta property="og:description" content="Présentation rapide du parcours, des réalisations et des compétences de Killian Hoyez, étudiant en BTS SIO option SISR.">
@@ -11,37 +11,63 @@
     <meta property="og:locale" content="fr_FR">
     <meta property="og:url" content="https://khoyez.me/jury/jury.html">
     <title>Vue Jury — Killian Hoyez</title>
+    <link rel="icon" type="image/jpeg" href="https://imgs.search.brave.com/HBXkOZFEcLMCjWeNFne8ZSruWmKytpFtZ07hPt8DIpE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzU1Lzgy/LzFhLzU1ODIxYTYy/YWY2NDJhYzE4MDdh/ODk4ODQ1OWQ3YzFl/LmpwZw">
+    <script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem('theme')}catch{}})()||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')</script>
+    <link rel="stylesheet" href="../assets/site.css">
     <link rel="stylesheet" href="jury.css">
   </head>
   <body>
-    <a class="skip-link" href="#presentation">Aller au contenu</a>
+    <a class="skip-link" href="#bref">Aller au contenu</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KH</span>Killian Hoyez</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="../dossier-bts/dossier-bts.html" data-en="BTS file">Dossier BTS</a>
+          <a href="../projets/projets.html" data-en="Projects">Projets</a>
+          <a href="../parcours-professionnel/parcours-professionnel.html" data-en="Background">Parcours</a>
+          <a href="../veille/veille.html" data-en="Tech watch">Veille</a>
+          <a href="../assets/CV.pdf" target="_blank" rel="noopener noreferrer" data-en="Résumé ↗">CV ↗</a>
+        </nav>
+        <div class="header-tools">
+          <button class="icon-button" type="button" data-lang-toggle>EN</button>
+          <button class="icon-button" type="button" data-theme-toggle></button>
+        </div>
+      </div>
+    </header>
     <main class="document" id="contenu">
       <header class="page-header">
         <p class="eyebrow">Vue jury</p>
-        <p class="document-label">PORTFOLIO BTS SIO OPTION SISR · ÉPREUVE E5 · VUE RAPIDE JURY</p>
+        <p class="document-label">PORTFOLIO BTS SIO OPTION SISR · ÉPREUVE E5 · RÉSUMÉ COMPLET SUR UNE PAGE</p>
         <h1 id="page-name">Killian Hoyez</h1>
         <p class="subtitle" id="page-subtitle"></p>
         <div class="page-actions">
-          <button class="button button-primary" id="print-page" type="button">Imprimer</button>
-          <a class="button" href="../index.html#accueil">Retour au portfolio</a>
+          <button class="button button-primary" id="print-page" type="button">Imprimer / PDF</button>
+          <a class="button" href="../index.html">Retour au portfolio</a>
         </div>
-        <nav class="section-nav" aria-label="Navigation dans la Vue Jury">
-          <a href="#presentation">Présentation</a>
-          <a href="#parcours">Parcours</a>
-          <a href="#realisations">Réalisations</a>
-          <a href="#competences">Compétences</a>
-          <a href="#e5">Tableau de synthèse E5</a>
-          <a href="#veille">Veille technologique</a>
-          <a href="#formations">Formations</a>
-          <a href="#certifications">Certifications</a>
-          <a href="#contact">CV et contact</a>
+        <nav class="section-nav" aria-label="Sommaire de la Vue Jury">
+          <a href="#bref"><b>00</b> En bref</a>
+          <a href="#presentation"><b>01</b> Présentation</a>
+          <a href="#parcours"><b>02</b> Parcours</a>
+          <a href="#stages"><b>03</b> Stages</a>
+          <a href="#realisations"><b>04</b> Réalisations</a>
+          <a href="#competences"><b>05</b> Compétences</a>
+          <a href="#e5"><b>06</b> Tableau E5</a>
+          <a href="#veille"><b>07</b> Veille</a>
+          <a href="#certifications"><b>08</b> Certifications</a>
+          <a href="#contact"><b>09</b> CV et contact</a>
         </nav>
       </header>
 
       <p class="load-error" id="load-error" role="alert" hidden></p>
 
+      <section class="document-section" id="bref" aria-labelledby="bref-title">
+        <h2 id="bref-title"><span>00</span> En bref</h2>
+        <div class="boxes facts" id="facts"></div>
+        <p class="facts-count" id="facts-count"></p>
+      </section>
+
       <section class="document-section" id="presentation" aria-labelledby="presentation-title">
-        <h2 id="presentation-title">Présentation</h2>
+        <h2 id="presentation-title"><span>01</span> Présentation</h2>
         <div class="attention-block">
           <p class="block-title">À l'attention du jury et des recruteurs</p>
           <p id="jury-location"></p>
@@ -55,59 +81,83 @@
       </section>
 
       <section class="document-section" id="parcours" aria-labelledby="parcours-title">
-        <h2 id="parcours-title">Parcours</h2>
+        <h2 id="parcours-title"><span>02</span> Parcours</h2>
+        <p class="section-intro">Formations et stages, du plus récent au plus ancien.</p>
         <div class="timeline" id="journey-list"></div>
       </section>
 
+      <section class="document-section" id="stages" aria-labelledby="stages-title">
+        <h2 id="stages-title"><span>03</span> Stages en détail</h2>
+        <div class="internship-list" id="internship-list"></div>
+        <p><a href="../parcours-professionnel/parcours-professionnel.html">Voir la page Parcours professionnel</a></p>
+      </section>
+
       <section class="document-section" id="realisations" aria-labelledby="realisations-title">
-        <h2 id="realisations-title">Réalisations</h2>
-        <h3 class="group-title">En formation</h3>
+        <h2 id="realisations-title"><span>04</span> Réalisations</h2>
+        <h3 class="group-title">En formation — maquette d'infrastructure virtualisée</h3>
         <div class="project-list" id="training-projects"></div>
-        <h3 class="group-title">Projets personnels</h3>
+        <h3 class="group-title">Projet personnel</h3>
         <div class="project-list" id="personal-projects"></div>
       </section>
 
       <section class="document-section" id="competences" aria-labelledby="competences-title">
-        <h2 id="competences-title">Compétences</h2>
+        <h2 id="competences-title"><span>05</span> Compétences</h2>
+        <p class="section-intro">Chaque compétence est reliée à la réalisation où elle est mise en pratique.</p>
         <div class="skill-tables" id="skill-tables"></div>
       </section>
 
       <section class="document-section" id="e5" aria-labelledby="e5-title">
-        <h2 id="e5-title">Tableau de synthèse E5</h2>
-        <p id="e5-status"></p>
+        <h2 id="e5-title"><span>06</span> Tableau de synthèse E5</h2>
+        <p class="status-line" id="e5-status"></p>
+        <div class="table-scroll" id="e5-table"></div>
         <p><a href="../e5/e5.html">Consulter la page E5 complète</a></p>
       </section>
 
       <section class="document-section" id="veille" aria-labelledby="veille-title">
-        <h2 id="veille-title">Veille technologique</h2>
+        <h2 id="veille-title"><span>07</span> Veille technologique</h2>
         <p id="watch-topic"></p>
+        <h3 class="group-title">Les standards suivis (NIST, 2024)</h3>
+        <div class="table-scroll" id="watch-standards"></div>
+        <h3 class="group-title">Ce que je retiens</h3>
+        <div class="attention-block" id="watch-summary"></div>
+        <h3 class="group-title">Journal de veille</h3>
         <div class="journal-list" id="journal-list"></div>
         <h3 class="group-title">Sources suivies</h3>
         <div class="source-groups" id="watch-sources"></div>
         <p><a href="../veille/veillePQC.html">Consulter la veille complète sur la cryptographie post-quantique</a></p>
       </section>
 
-      <section class="document-section" id="formations" aria-labelledby="formations-title">
-        <h2 id="formations-title">Formations</h2>
-        <div class="education-list" id="education-list"></div>
-      </section>
-
       <section class="document-section" id="certifications" aria-labelledby="certifications-title">
-        <h2 id="certifications-title">Certifications</h2>
+        <h2 id="certifications-title"><span>08</span> Certifications</h2>
         <div id="certification-content"></div>
       </section>
 
       <section class="document-section" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">CV et contact</h2>
+        <h2 id="contact-title"><span>09</span> CV et contact</h2>
         <div id="contact-links"></div>
       </section>
     </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Killian Hoyez · Saint-Herblain</span>
+        <nav aria-label="Liens de pied de page">
+          <a href="../jury/jury.html" data-en="Jury view">Vue jury</a>
+          <a href="https://github.com/hoyezkillian" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/killian-hoyez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:hoyezkillian@gmail.com">E-mail</a>
+          <a href="#" data-en="Top ↑">Haut ↑</a>
+        </nav>
+      </div>
+    </footer>
 
     <div class="source-data" hidden aria-hidden="true">
       <span id="experience-count"></span>
       <div id="experience-stack"></div>
     </div>
     <script src="../parcours-professionnel/parcours-professionnel.js"></script>
+    <script src="sources.js"></script>
     <script src="jury.js"></script>
+    <script src="../assets/site.js" defer></script>
   </body>
 </html>

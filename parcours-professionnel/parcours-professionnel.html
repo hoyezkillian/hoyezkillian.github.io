@@ -3,73 +3,68 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#10110f">
+    <meta name="theme-color" content="#0b0b0a">
     <meta name="description" content="Parcours professionnel de Killian Hoyez : stages en support informatique, systèmes, réseaux et découverte de la cybersécurité.">
-    <meta property="og:title" content="Parcours professionnel — Killian Hoyez">
-    <meta property="og:description" content="Trois expériences de terrain autour du support informatique, des infrastructures et des réseaux.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="fr_FR">
-    <link rel="icon" type="image/svg+xml" href="https://imgs.search.brave.com/HBXkOZFEcLMCjWeNFne8ZSruWmKytpFtZ07hPt8DIpE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzU1Lzgy/LzFhLzU1ODIxYTYy/YWY2NDJhYzE4MDdh/ODk4ODQ1OWQ3YzFl/LmpwZw">
-    <title>Parcours professionnel — Killian Hoyez</title>
-    <link rel="stylesheet" href="parcours-professionnel.css">
+    <title>Parcours · Killian Hoyez</title>
+    <link rel="icon" type="image/jpeg" href="https://imgs.search.brave.com/HBXkOZFEcLMCjWeNFne8ZSruWmKytpFtZ07hPt8DIpE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzU1Lzgy/LzFhLzU1ODIxYTYy/YWY2NDJhYzE4MDdh/ODk4ODQ1OWQ3YzFl/LmpwZw">
+    <script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem('theme')}catch{}})()||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')</script>
+    <link rel="stylesheet" href="../assets/site.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Aller au contenu</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="../index.html#accueil" aria-label="Killian Hoyez — portfolio principal">
-          <span class="brand-mark" aria-hidden="true">KH</span>
-          <span>Killian <strong>Hoyez</strong></span>
-        </a>
-        <nav class="page-nav" aria-label="Navigation principale">
-          <a class="nav-link" href="#experiences">Expériences / en entreprise</a>
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KH</span>Killian Hoyez</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="../dossier-bts/dossier-bts.html" data-en="BTS file">Dossier BTS</a>
+          <a href="../projets/projets.html" data-en="Projects">Projets</a>
+          <a href="../parcours-professionnel/parcours-professionnel.html" aria-current="page" data-en="Background">Parcours</a>
+          <a href="../veille/veille.html" data-en="Tech watch">Veille</a>
+          <a href="../assets/CV.pdf" target="_blank" rel="noopener noreferrer" data-en="Résumé ↗">CV ↗</a>
         </nav>
-        <a class="button" href="../index.html#parcours">Retour au portfolio <span aria-hidden="true">&#8599;</span></a>
+        <div class="header-tools">
+          <button class="icon-button" type="button" data-lang-toggle>EN</button>
+          <button class="icon-button" type="button" data-theme-toggle></button>
+        </div>
       </div>
     </header>
-
-    <main id="main">
-      <section class="page-hero tile-field" id="accueil" data-tile-field aria-labelledby="page-title">
-        <div class="wrap hero-layout">
-          <div class="hero-copy">
-            <p class="eyebrow">Killian Hoyez <span class="mono">/ Parcours</span></p>
-            <h1 id="page-title">Parcours<span>professionnel.</span></h1>
-            <p class="hero-lede">Mes expériences en entreprise m’ont permis de découvrir concrètement le support informatique, les infrastructures réseau et les enjeux d’un système d’information en situation de crise.</p>
-            <div class="hero-actions">
-              <a class="button button-primary" href="#experiences" data-cursor="VIEW">Explorer les expériences <span aria-hidden="true">&#8595;</span></a>
-              <a class="button" href="../index.html#parcours">Revenir au portfolio <span aria-hidden="true">&#8599;</span></a>
-            </div>
-          </div>
-          <aside class="hero-panel" aria-label="Repères sur les expériences présentées">
-            <span class="panel-label">Repères / terrain</span>
-            <div class="experience-count"><strong id="experience-count">03</strong><span>expériences en entreprise</span></div>
-            <div class="mini-timeline" aria-hidden="true">
-              <span>Immersion & crise</span>
-              <span>Support & maintenance</span>
-              <span>Réseaux & infrastructure</span>
-            </div>
-            <span class="panel-foot">Paris · Le Mans · Mantes-la-Jolie<br>2024 — 2025 / informations communiquées</span>
-          </aside>
-        </div>
+    <main id="main" class="wrap">
+      <section class="page-hero" aria-labelledby="page-title">
+        <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html" aria-label="Accueil">~</a><span aria-hidden="true">/</span><span aria-current="page">parcours</span></nav>
+        <h1 id="page-title" data-en="Work experience">Parcours professionnel</h1>
+        <p class="hero-lede" data-en="My internships let me discover IT support, network infrastructure and what's at stake for an information system during a crisis.">Mes expériences en entreprise m'ont permis de découvrir concrètement le support informatique, les infrastructures réseau et les enjeux d'un système d'information en situation de crise.</p>
       </section>
-
-      <section class="experience-section tile-field" id="experiences" data-tile-field aria-labelledby="experiences-title">
-        <div class="wrap">
-          <div class="section-heading">
-            <div><span class="section-number">01 / 03 — EXPÉRIENCES</span><p class="eyebrow">Stages & terrain professionnel</p><h2 id="experiences-title">Trois contextes,<br>un fil conducteur<span>.</span></h2></div>
-            <p class="section-note">Des premières immersions en support et en infrastructure, présentées à partir des missions et informations confirmées.</p>
-          </div>
-          <div class="experience-stack" id="experience-stack" aria-label="Expériences professionnelles, de la plus récente à la plus ancienne"></div>
-        </div>
+      <nav class="block" aria-labelledby="index-title">
+        <p class="label" id="index-title" data-en="Internships — jump to">Stages — accès direct</p>
+        <ul class="rows" id="experience-index"></ul>
+        <a class="more-link" href="#formation" data-en="Education ↓">Formation ↓</a>
+      </nav>
+      <section aria-label="Expériences" id="experiences">
+        <span class="sr-only" id="experience-count"></span>
+        <div class="experience-stack" id="experience-stack"></div>
       </section>
-
+      <section class="block" id="formation" aria-labelledby="edu-title">
+        <p class="label" data-en="Education">Formation</p>
+        <h2 id="edu-title" data-en="Diplomas">Diplômes</h2>
+        <ul class="timeline-rows" style="margin-top:14px">
+          <li><span class="when" data-en="2026 — now">2026 — aujourd'hui</span><div><strong data-en="BTS SIO — SISR option">BTS SIO — option SISR</strong><p>MyDigitalSchool · Saint-Herblain</p></div></li>
+          <li><span class="when">2023 — 2026</span><div><strong data-en="Vocational baccalaureate CIEL">Bac professionnel CIEL</strong><p data-en="Cybersecurity, IT &amp; networks, electronics · Lycée Touchard-Washington, Le Mans · obtained in 2026">Cybersécurité, informatique et réseaux, électronique · Lycée Touchard-Washington, Le Mans · obtenu en 2026</p></div></li>
+        </ul>
+      </section>
     </main>
-
     <footer class="site-footer">
-      <div class="wrap footer-inner"><span>© Killian Hoyez — Parcours professionnel</span><a class="footer-top" href="#accueil">Retour en haut ↑</a></div>
+      <div class="wrap footer-inner">
+        <span>© 2026 Killian Hoyez · Saint-Herblain</span>
+        <nav aria-label="Liens de pied de page">
+          <a href="../jury/jury.html" data-en="Jury view">Vue jury</a>
+          <a href="https://github.com/hoyezkillian" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/killian-hoyez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:hoyezkillian@gmail.com">E-mail</a>
+          <a href="#" data-en="Top ↑">Haut ↑</a>
+        </nav>
+      </div>
     </footer>
-
     <script src="parcours-professionnel.js"></script>
-    <script src="tile-field.js"></script>
+    <script src="../assets/site.js" defer></script>
   </body>
 </html>

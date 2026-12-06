@@ -3,234 +3,185 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#10110f">
-    <meta name="description" content="Portfolio de Killian Hoyez, étudiant en BTS SIO option SISR à MyDigitalSchool Saint-Herblain. Développement web, réseaux et projets personnels.">
-    <meta property="og:title" content="Killian Hoyez — Portfolio">
+    <meta name="theme-color" content="#0b0b0a">
+    <meta name="description" content="Portfolio de Killian Hoyez, étudiant en BTS SIO option SISR à MyDigitalSchool Saint-Herblain. Réseaux, systèmes, projets et dossier BTS.">
+    <meta property="og:title" content="Killian Hoyez · BTS SIO SISR">
     <meta property="og:description" content="Étudiant en BTS SIO SISR. J'apprends en construisant des projets concrets.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
-    <link rel="icon" type="image/svg+xml" href="https://imgs.search.brave.com/HBXkOZFEcLMCjWeNFne8ZSruWmKytpFtZ07hPt8DIpE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzU1Lzgy/LzFhLzU1ODIxYTYy/YWY2NDJhYzE4MDdh/ODk4ODQ1OWQ3YzFl/LmpwZw">
-    <title>Killian Hoyez — Portfolio</title>
-    <link rel="stylesheet" href="index.css">
+    <title>Killian Hoyez · BTS SIO SISR</title>
+    <link rel="icon" type="image/jpeg" href="https://imgs.search.brave.com/HBXkOZFEcLMCjWeNFne8ZSruWmKytpFtZ07hPt8DIpE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzU1Lzgy/LzFhLzU1ODIxYTYy/YWY2NDJhYzE4MDdh/ODk4ODQ1OWQ3YzFl/LmpwZw">
+    <script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem('theme')}catch{}})()||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')</script>
+    <link rel="stylesheet" href="assets/site.css">
   </head>
   <body>
-    <div class="intro-screen" id="intro-screen" aria-hidden="true">
-      <div class="intro-content"><span class="intro-mark">KH</span><span class="intro-name">KILLIAN HOYEZ</span></div>
-    </div>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="#accueil" aria-label="Killian Hoyez, accueil">
-          <span class="brand-mark" aria-hidden="true">KH</span>
-          <span>Killian <strong>Hoyez</strong></span>
-        </a>
-        <button class="nav-toggle menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">
-          <span class="sr-only">Ouvrir le menu</span><span></span><span></span>
-        </button>
-        <nav class="navigation" id="navigation" aria-label="Navigation principale">
-          <a class="nav-link" href="#accueil">00 / Accueil</a>
-          <a class="nav-link" href="#apropos">01 / À propos</a>
-          <a class="nav-link" href="#competences">02 / Compétences</a>
-          <a class="nav-link" href="#parcours">03 / Parcours</a>
-          <a class="nav-link dossier-link" href="#dossier-bts">04 / Dossier BTS</a>
-          <a class="nav-link" href="#contact">05 / Contact</a>
-          <a class="button button-primary jury-nav-button" href="jury/jury.html">Vue Jury</a>
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">KH</span>Killian Hoyez</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="dossier-bts/dossier-bts.html" data-en="BTS file">Dossier BTS</a>
+          <a href="projets/projets.html" data-en="Projects">Projets</a>
+          <a href="parcours-professionnel/parcours-professionnel.html" data-en="Background">Parcours</a>
+          <a href="veille/veille.html" data-en="Tech watch">Veille</a>
+          <a href="assets/CV.pdf" target="_blank" rel="noopener noreferrer" data-en="Résumé ↗">CV ↗</a>
         </nav>
+        <div class="header-tools">
+          <button class="icon-button" type="button" data-lang-toggle>EN</button>
+          <button class="icon-button" type="button" data-theme-toggle></button>
+        </div>
       </div>
     </header>
 
     <main id="contenu">
-      <section class="hero tile-section tile-hero" id="accueil" aria-labelledby="hero-title" data-tile-field>
-        <div class="wrap hero-inner">
-          <div class="hero-copy" data-reveal="slide">
-            <p class="eyebrow">Portfolio personnel <span class="mono">/ 2026</span></p>
-            <h1 id="hero-title">Killian<span>Hoyez</span></h1>
-            <p class="hero-role">Étudiant en BTS SIO <span>— option SISR</span></p>
-            <p class="availability"><span aria-hidden="true"></span>Recherche alternance · Infrastructure, réseaux, cybersécurité</p>
-            <p class="hero-lede">Passionné par l’informatique, j’apprends en construisant : sites web, petits réseaux, scripts et projets personnels.</p>
-            <div class="hero-actions">
-              <a class="button button-primary dossier-link" href="#dossier-bts">Dossier BTS <span aria-hidden="true">↘</span></a>
-              <a class="button button-quiet" href="#contact">Me contacter <span aria-hidden="true">↗</span></a>
-            </div>
-            <p class="terminal-note"><strong>killian@portfolio:~$</strong><span>whoami</span><span>student / web / networks</span></p>
-            <p class="hero-foot">Curiosité en cours d’exécution</p>
+      <div class="ascii-hero">
+        <canvas data-ascii data-cell="5" data-y="0.45" aria-hidden="true"></canvas>
+        <a class="photo-credit" href="https://images.nasa.gov/search?q=S130E006575" target="_blank" rel="noopener noreferrer" data-en="ISS · NASA, STS-130 →">ISS · NASA, STS-130 →</a>
+      </div>
+
+      <section class="intro wrap intro-grid" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Killian<br>Hoyez</h1>
+          <p class="hero-role" data-en="BTS SIO student — SISR option">Étudiant en BTS SIO — option SISR</p>
+          <p class="availability" data-en="&lt;span class=&quot;status-dot&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Looking for a work-study · Infrastructure, networks, cybersecurity"><span class="status-dot" aria-hidden="true"></span>Recherche alternance · Infrastructure, réseaux, cybersécurité</p>
+          <p class="jury-cta"><a class="button button-primary" href="jury/jury.html" data-en="Open the jury view →">Ouvrir la vue jury →</a></p>
+        </div>
+        <div class="intro-copy">
+          <p data-en="Killian, 18, &lt;strong&gt;BTS SIO student (SISR option)&lt;/strong&gt; at MyDigitalSchool, Saint-Herblain. I'm looking for a &lt;strong&gt;work-study position in infrastructure, networks and cybersecurity&lt;/strong&gt;.">Killian, 18 ans, étudiant en <strong>BTS SIO option SISR</strong> à MyDigitalSchool Saint-Herblain. Je recherche une <strong>alternance en infrastructure, réseaux et cybersécurité</strong>.</p>
+          <p data-en="I like understanding how things work, then trying them myself. In lab sessions I install, configure and document system and network environments (&lt;strong&gt;Windows Server, Active Directory, GPO, virtualisation&lt;/strong&gt;), and I keep learning through personal projects and regular tech watch.">J'aime comprendre comment les choses fonctionnent, puis essayer par moi-même. En TP, j'installe, configure et documente des environnements systèmes et réseaux (<strong>Windows Server, Active Directory, GPO, virtualisation</strong>), et je prolonge cet apprentissage par des projets personnels et une veille régulière.</p>
+          <p class="contact-line"><span data-en="Contact me:">Me contacter :</span> <a href="mailto:hoyezkillian@gmail.com">hoyezkillian@gmail.com</a><button class="copy-button" type="button" data-copy="hoyezkillian@gmail.com">copier</button></p>
+          <ul class="link-list">
+            <li><a href="https://github.com/hoyezkillian" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/killian-hoyez" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="assets/CV.pdf" target="_blank" rel="noopener noreferrer" data-en="Résumé (PDF)">CV (PDF)</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="page-index wrap" aria-label="Sur cette page">
+        <a href="#projets"><b>01</b> <span data-en="Projects">Projets</span></a>
+        <a href="#dossier"><b>02</b> <span data-en="BTS file">Dossier BTS</span></a>
+        <a href="#competences"><b>03</b> <span data-en="Skills">Compétences</span></a>
+        <a href="#parcours"><b>04</b> <span data-en="Background">Parcours</span></a>
+        <a href="#contact"><b>05</b> Contact</a>
+      </nav>
+
+      <section class="block wrap" id="projets" aria-labelledby="work-title">
+        <p class="label" data-en="Projects">Projets</p>
+        <div class="block-head">
+          <h2 id="work-title" data-en="Latest projects">Derniers projets</h2>
+          <a href="projets/projets.html" data-en="All projects →">Tous les projets →</a>
+        </div>
+        <ul class="rows">
+          <li>
+            <a class="row-title" href="projets/vm-infra.html" data-en="Virtualised infrastructure lab">Maquette d'infrastructure virtualisée</a>
+            <span class="row-meta" data-en="Training · 2026">Formation · 2026</span>
+            <p class="row-desc" data-en="Six VMs on an isolated NAT network: Active Directory with GPO, then GLPI 11 on Debian 13, documented step by step.">Six VM sur un réseau NAT isolé : Active Directory avec GPO, puis GLPI 11 sur Debian 13, documentés étape par étape.</p>
+            <p class="tag-list"><span>VirtualBox</span><span>Windows Server 2025</span><span>AD DS</span><span>GPO</span><span>GLPI 11</span><span>nmap</span></p>
+          </li>
+          <li>
+            <a class="row-title" href="projets/keywoz-shop.html">Keywoz Shop</a>
+            <span class="row-meta" data-en="Personal · ongoing">Perso · en cours</span>
+            <p class="row-desc" data-en="An online shop built to practise HTML and CSS: product pages, cart and customer reviews, login in progress.">Une boutique en ligne pour pratiquer HTML et CSS : pages produits, panier et avis clients, login en cours.</p>
+            <p class="tag-list"><span>HTML</span><span>CSS</span><span>Organisation de contenu</span></p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block wrap" id="dossier" aria-labelledby="dossier-title">
+        <p class="label" data-en="BTS file">Dossier BTS</p>
+        <div class="block-head">
+          <h2 id="dossier-title" data-en="BTS SIO deliverables">Les livrables du BTS SIO</h2>
+          <a href="dossier-bts/dossier-bts.html" data-en="Full BTS file →">Tout le dossier →</a>
+        </div>
+        <ul class="rows">
+          <li><a class="row-title" href="veille/veillePQC.html" data-en="Tech watch: post-quantum cryptography">Veille : cryptographie post-quantique</a><span class="row-meta">PQC · NIST</span></li>
+          <li><a class="row-title" href="e5/e5.html" data-en="E5 summary table">Tableau de synthèse E5</a><span class="row-meta" data-en="In progress">En cours</span></li>
+          <li><a class="row-title" href="certifications/certifications.html" data-en="Certifications &amp; training">Certifications et formations</a><span class="row-meta" data-en="Coming soon">À venir</span></li>
+          <li><a class="row-title" href="jury/jury.html" data-en="Jury view (printable)">Vue jury (imprimable)</a><span class="row-meta">E5</span></li>
+        </ul>
+      </section>
+
+      <section class="block wrap" id="competences" aria-labelledby="skills-title">
+        <p class="label" data-en="Skills">Compétences</p>
+        <h2 id="skills-title" data-en="What I practise">Ce que je pratique</h2>
+        <p class="section-note" data-en="Skills I'm building through my training and projects. Green marks what I've practised in lab sessions.">Des bases que je développe au fil de ma formation et de mes projets. En vert, ce que j'ai pratiqué en TP.</p>
+        <div class="skill-groups" style="margin-top:22px">
+          <div>
+            <h3 data-en="Networks &amp; systems">Réseaux et systèmes</h3>
+            <ul>
+              <li>TCP/IP</li><li>VLAN</li><li>DNS · DHCP</li><li>Windows Server</li><li>Linux</li><li data-en="Virtualisation">Virtualisation</li>
+              <li>Active Directory <small data-en="lab">TP</small></li><li>GPO <small data-en="lab">TP</small></li><li>VirtualBox <small data-en="lab">TP</small></li>
+            </ul>
           </div>
-          <div class="hero-graphic" data-reveal="scale" role="img" aria-label="Schéma graphique reliant développement, réseaux, systèmes et expérimentation">
-            <div class="graphic-top"><span>KH / TERRAIN D’EXPLORATION</span><b>01 — 04</b></div>
-            <div class="graphic-core" aria-hidden="true">
-              <svg viewBox="0 0 500 300" preserveAspectRatio="none">
-                <path d="M94 78H198L250 150L302 78H406M94 222H198L250 150L302 222H406" />
-              </svg>
-              <div class="graphic-node node-a"><small>01 / WEB</small><strong>Développement</strong></div>
-              <div class="graphic-node node-b"><small>02 / LAN</small><strong>Réseaux</strong></div>
-              <div class="graphic-node node-c"><small>03 / SISR</small><strong>Systèmes</strong></div>
-              <div class="graphic-node node-d"><small>04 / LAB</small><strong>Expérimentation</strong></div>
-              <div class="graphic-center">K·H</div>
-            </div>
-            <div class="graphic-bottom"><span>APPRENDRE / CONSTRUIRE / RECOMMENCER</span><span>FR — 44</span></div>
+          <div>
+            <h3 data-en="Support &amp; good practice">Support et bonnes pratiques</h3>
+            <ul>
+              <li>Support</li><li data-en="Backup">Sauvegarde</li><li data-en="Hardening">Durcissement</li>
+              <li data-en="Cybersecurity (CIEL vocational bac) &lt;small&gt;lab&lt;/small&gt;">Cybersécurité (bac pro CIEL) <small>TP</small></li>
+            </ul>
+          </div>
+          <div>
+            <h3 data-en="Web development">Développement web</h3>
+            <ul><li data-en="Building websites">Création de sites</li><li data-en="Personal projects">Projets personnels</li></ul>
+          </div>
+          <div>
+            <h3 data-en="Scripts &amp; experiments">Scripts et expérimentation</h3>
+            <ul><li data-en="Automation">Automatisation</li><li data-en="Experimentation">Expérimentation</li><li data-en="Personal tech watch">Veille personnelle</li></ul>
           </div>
         </div>
       </section>
 
-      <section class="section section-light tile-section tile-about" id="apropos" aria-labelledby="about-title" data-tile-field>
-        <div class="wrap about-grid">
-          <div data-reveal>
-            <span class="section-number">01 / PROFIL</span>
-            <p class="eyebrow">À propos de moi</p>
-            <h2 id="about-title">La curiosité<br>en pratique<span>.</span></h2>
-          </div>
-          <div class="about-copy" data-reveal>
-            <p class="about-lede">Je m'appelle Killian Hoyez, je suis étudiant en BTS SIO, option SISR, à MyDigitalSchool à Saint-Herblain.</p>
-            <p>J’aime comprendre comment les choses fonctionnent, puis essayer par moi-même. Le développement web et les réseaux informatiques sont deux terrains qui me motivent : je peux y apprendre en faisant, tester une idée et voir tout de suite ce qu’elle devient.</p>
-            <p>J'installe, configure et documente des environnements systèmes et réseaux en TP (Windows Server, Active Directory, GPO, virtualisation), et je prolonge cet apprentissage par des projets personnels et une veille régulière.</p>
-            <div class="about-facts">
-              <div class="fact"><span>Âge</span><strong>18 ans</strong></div>
-              <div class="fact"><span>Formation</span><strong>BTS SIO — SISR</strong></div>
-              <div class="fact"><span>Établissement</span><strong>MyDigitalSchool</strong></div>
-              <div class="fact"><span>Localisation</span><strong>Saint-Herblain</strong></div>
-            </div>
-            <div class="about-cv">
-              <button class="button button-primary" type="button" id="open-cv" aria-controls="cv-modal">Consulter mon CV <span aria-hidden="true">&#8599;</span></button>
-            </div>
-          </div>
+      <section class="block wrap" id="parcours" aria-labelledby="journey-title">
+        <p class="label" data-en="Background">Parcours</p>
+        <div class="block-head">
+          <h2 id="journey-title" data-en="Internships &amp; education">Stages et formation</h2>
+          <a href="parcours-professionnel/parcours-professionnel.html" data-en="Full background →">Tout le parcours →</a>
         </div>
+        <h3 class="sublabel" data-en="Internships — click one for details">Stages — cliquez pour le détail</h3>
+        <ul class="timeline-rows is-links">
+          <li><span class="when">2025</span><div><a class="row-title" href="parcours-professionnel/parcours-professionnel.html#stage-ihemi" data-en="Institute for Advanced Studies of the Ministry of the Interior">Institut des Hautes Études du Ministère de l'Intérieur</a><p data-en="Paris · IT support, cyber-crisis exercises, patch panels">Paris · support informatique, exercices de crise cyber, baies de brassage</p></div><span class="go" aria-hidden="true">→</span></li>
+          <li><span class="when">2024</span><div><a class="row-title" href="parcours-professionnel/parcours-professionnel.html#stage-tibco">TIBCO</a><p data-en="Le Mans · workstation and printer setup, user support">Le Mans · préparation de postes et d'imprimantes, assistance utilisateurs</p></div><span class="go" aria-hidden="true">→</span></li>
+          <li><span class="when">2024</span><div><a class="row-title" href="parcours-professionnel/parcours-professionnel.html#stage-mantes" data-en="Mantes-la-Jolie town hall">Mairie de Mantes-la-Jolie</a><p data-en="Mantes-la-Jolie · tickets, maintenance, VLAN, routing, STP">Mantes-la-Jolie · tickets, maintenance, VLAN, routage, STP</p></div><span class="go" aria-hidden="true">→</span></li>
+        </ul>
+        <h3 class="sublabel" data-en="Education">Formation</h3>
+        <ul class="timeline-rows is-links">
+          <li><span class="when" data-en="2026 — now">2026 — aujourd'hui</span><div><a class="row-title" href="dossier-bts/dossier-bts.html" data-en="BTS SIO — SISR option">BTS SIO — option SISR</a><p>MyDigitalSchool · Saint-Herblain</p></div><span class="go" aria-hidden="true">→</span></li>
+          <li><span class="when">2023 — 2026</span><div><a class="row-title" href="parcours-professionnel/parcours-professionnel.html#formation" data-en="Vocational baccalaureate CIEL">Bac professionnel CIEL</a><p data-en="Cybersecurity, IT &amp; networks, electronics · Lycée Touchard-Washington, Le Mans · obtained">Cybersécurité, informatique et réseaux, électronique · Lycée Touchard-Washington, Le Mans · obtenu</p></div><span class="go" aria-hidden="true">→</span></li>
+        </ul>
       </section>
 
-      <section class="section section-dark tile-section tile-skills" id="competences" aria-labelledby="skills-title" data-tile-field>
-        <div class="wrap">
-          <div class="section-heading" data-reveal="slide">
-            <div><span class="section-number">02 / PRATIQUE</span><p class="eyebrow">Compétences & intérêts</p><h2 id="skills-title">Des sujets à<br>explorer<span>.</span></h2></div>
-            <p class="section-note">Des bases que je développe au fil de ma formation et de mes projets. Chaque ligne représente un domaine que je pratique ou que j’explore.</p>
+      <section class="block wrap" id="contact" aria-labelledby="contact-title">
+        <p class="label">Contact</p>
+        <h2 id="contact-title" data-en="Let's talk">Parlons informatique</h2>
+        <p class="section-note" data-en="A work-study offer, a project or a question? Write to me directly or use the form.">Une offre d'alternance, un projet ou une question ? Écrivez-moi directement ou via le formulaire.</p>
+        <p><a href="mailto:hoyezkillian@gmail.com">hoyezkillian@gmail.com</a><button class="copy-button" type="button" data-copy="hoyezkillian@gmail.com">copier</button></p>
+        <form class="contact-form" id="contact-form" action="https://formspree.io/f/myezopgo" method="POST">
+          <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio de Killian Hoyez">
+          <div class="honeypot" aria-hidden="true"><label for="website">Laisser ce champ vide</label><input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="form-row">
+            <div class="form-field"><label for="contact-name" data-en="Name">Nom</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+            <div class="form-field"><label for="contact-email">E-mail</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
           </div>
-          <div class="skills-grid">
-            <article class="skill-card" data-reveal>
-              <span class="card-index">01 / WEB</span><h3>Développement web</h3>
-              <p>Créer et faire évoluer des sites internet, en apprenant par des réalisations concrètes.</p>
-              <div class="tag-list"><span class="tag">Création de sites</span><span class="tag">Projets personnels</span></div>
-            </article>
-            <article class="skill-card" data-reveal>
-              <span class="card-index">02 / SISR</span><h3>Réseaux & systèmes</h3>
-              <p>Découvrir les services et les configurations qui permettent aux machines de communiquer.</p>
-              <div class="tag-list"><span class="tag">TCP/IP</span><span class="tag">VLAN</span><span class="tag">DNS · DHCP</span><span class="tag">Windows Server</span><span class="tag">Linux</span><span class="tag">Virtualisation</span><span class="tag" data-niveau="pratique-en-tp">Active Directory <small>pratiqué en TP</small></span><span class="tag" data-niveau="pratique-en-tp">GPO <small>pratiqué en TP</small></span><span class="tag" data-niveau="pratique-en-tp">VirtualBox <small>pratiqué en TP</small></span></div>
-            </article>
-            <article class="skill-card" data-reveal>
-              <span class="card-index">03 / OUTILS</span><h3>Support & bonnes pratiques</h3>
-              <p>Apprendre à diagnostiquer, documenter et garder des environnements simples à suivre.</p>
-              <div class="tag-list"><span class="tag">Support</span><span class="tag">Sauvegarde</span><span class="tag">Durcissement</span><span class="tag" data-niveau="pratique-en-tp">Cybersécurité (bac pro CIEL) <small>pratiqué en TP</small></span></div>
-            </article>
-            <article class="skill-card" data-reveal>
-              <span class="card-index">04 / LAB</span><h3>Scripts & expérimentation</h3>
-              <p>Automatiser de petites tâches, personnaliser des expériences et tester de nouvelles idées.</p>
-              <div class="tag-list"><span class="tag">Automatisation</span><span class="tag">Expérimentation</span><span class="tag">Veille personnelle</span></div>
-            </article>
-          </div>
-          <p class="skills-caption">Chaque repère indique où j'ai pratiqué : en TP, en stage ou en découverte.</p>
-        </div>
-      </section>
-
-      <section class="section section-dark tile-section tile-journey" id="parcours" aria-labelledby="journey-title" data-tile-field>
-          <div class="wrap journey-grid">
-          <div data-reveal>
-            <span class="section-number">03 / ÉTAPES</span><p class="eyebrow">Parcours</p><h2 id="journey-title">En cours<br>d’écriture<span>.</span></h2>
-            <p class="journey-intro">Du bac professionnel CIEL au BTS SIO SISR : un fil conducteur autour de l’informatique, des réseaux et de leur mise en pratique.</p>
-          </div>
-          <div class="timeline-stack">
-            <div>
-              <h3 class="timeline-group-title"><span>Formation</span><span>Plus récent → ancien</span></h3>
-              <div class="timeline" id="education-list">
-                <article class="timeline-item" data-reveal><span class="timeline-date">2026 — Aujourd’hui</span><div><h3>BTS SIO — option SISR</h3><p>MyDigitalSchool<br>Saint-Herblain</p></div></article>
-                <article class="timeline-item" data-reveal><span class="timeline-date">2023/2024 — 2026</span><div><h3>Baccalauréat professionnel CIEL</h3><p>Cybersécurité, Informatique et réseaux, Électronique<br>Lycée Touchard-Washington — Le Mans<br>Diplôme obtenu en 2026</p></div></article>
-              </div>
-            </div>
-            <div>
-              <h3 class="timeline-group-title"><span>Stages & expériences</span><span>Informations vérifiées</span></h3>
-              <div class="timeline" id="experience-list">
-                <a class="experience-access" href="parcours-professionnel/parcours-professionnel.html" aria-label="Accéder à la page de mon parcours professionnel">
-                  <span class="access-kicker">EXPÉRIENCES / EN ENTREPRISE</span>
-                  <span class="access-arrow" aria-hidden="true">&#8599;</span>
-                  <strong>Accéder à mon parcours professionnel<span aria-hidden="true">.</span></strong>
-                  <span class="access-copy">Découvrir les contextes, missions et connaissances rencontrés au fil de mes stages.</span>
-                  <span class="access-footer">OUVRIR LA PAGE <span aria-hidden="true">&#8599;</span></span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section section-light tile-section tile-about dossier-section" id="dossier-bts" aria-labelledby="dossier-title" data-tile-field>
-        <div class="wrap">
-          <div class="section-heading" data-reveal="slide">
-            <div><span class="section-number">04 / DOSSIER BTS</span><p class="eyebrow">Travaux et ressources</p><h2 id="dossier-title">Mon espace<br>dossier BTS<span>.</span></h2></div>
-            <div class="dossier-intro"><p class="section-note">Retrouvez mes travaux de veille, mes projets, mon tableau E5 et les certifications qui accompagnent ma formation.</p><a class="button button-primary" href="dossier-bts/dossier-bts.html">Accéder à mon dossier BTS <span aria-hidden="true">↗</span></a></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="contact-section tile-section tile-contact" id="contact" aria-labelledby="contact-title" data-tile-field>
-        <div class="wrap contact-grid">
-          <div data-reveal><span class="section-number">05 / CONTACT</span><p class="eyebrow">Restons en contact</p><h2 id="contact-title">Parlons<br><span>informatique.</span></h2></div>
-          <div class="contact-aside" data-reveal>
-            <p>Un projet, une question ou simplement envie d’échanger ? Vous pouvez m’écrire ou retrouver mes projets en ligne.</p>
-            <div class="contact-links">
-              <a class="contact-link contact-email" href="mailto:hoyezkillian@gmail.com"><span>Email</span><span>hoyezkillian@gmail.com ↗</span></a>
-              <a class="contact-link" href="https://github.com/hoyezkillian" target="_blank" rel="noopener noreferrer" aria-label="GitHub — keywoz-sys, nouvel onglet">
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.04c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.59 1.2 3.22.92.1-.71.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.15a10.66 10.66 0 0 1 5.57 0c2.12-1.45 3.06-1.15 3.06-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.53.4.35.75 1.03.75 2.08V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/></svg>GitHub</span><span>↗</span>
-              </a>
-              <a class="contact-link" href="https://www.linkedin.com/in/killian-hoyez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Killian Hoyez, nouvel onglet">
-                <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.16 3.18a2.08 2.08 0 1 1-.02 4.16 2.08 2.08 0 0 1 .02-4.16ZM3.36 9h3.6v11.62h-3.6V9Zm5.84 0h3.45v1.59h.05c.48-.9 1.66-1.84 3.42-1.84 3.66 0 4.34 2.4 4.34 5.53v6.34h-3.6v-5.62c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96v5.72H9.2V9Z"/></svg>LinkedIn</span><span>↗</span>
-              </a>
-            </div>
-            <form class="contact-form" id="contact-form" action="https://formspree.io/f/myezopgo" method="POST">
-              <h3 class="form-heading">Envoyer un message</h3>
-              <input type="hidden" name="_subject" value="Nouveau message depuis le portfolio de Killian Hoyez">
-              <input type="hidden" name="_template" value="table">
-              <div class="honeypot" aria-hidden="true"><label for="website">Laisser ce champ vide</label><input id="website" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
-              <div class="form-field"><label for="contact-name">Nom</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Votre nom" required></div>
-              <div class="form-field"><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="vous@exemple.fr" required></div>
-              <div class="form-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" maxlength="5000" placeholder="Votre message…" required></textarea></div>
-              <button class="button button-primary form-submit" type="submit"><span>Envoyer le message</span><span aria-hidden="true">↗</span></button>
-              <p class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></p>
-              <p class="form-note">Le formulaire transmet votre message via FormSpree.</p>
-            </form>
-          </div>
-        </div>
+          <div class="form-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" maxlength="5000" required></textarea></div>
+          <div><button class="button button-primary" type="submit" data-en="Send">Envoyer</button></div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
       </section>
     </main>
 
-    <div class="cv-modal" id="cv-modal" aria-hidden="true">
-      <div class="cv-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
-        <div class="cv-modal-header">
-          <h2 id="cv-modal-title">Mon CV</h2>
-          <button class="cv-modal-close" type="button" aria-label="Fermer l’aperçu du CV">×</button>
-        </div>
-        <div class="cv-preview">
-          <iframe title="Aperçu du CV de Killian Hoyez" data-src="assets/CV.pdf"></iframe>
-        </div>
-        <div class="cv-modal-actions">
-          <a class="button button-primary" href="assets/CV.pdf" download="CV-Killian-Hoyez.pdf">Télécharger le CV <span aria-hidden="true">↓</span></a>
-          <a class="cv-open-link" href="assets/CV.pdf" target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </div>
-
     <footer class="site-footer">
-      <div class="wrap footer-grid">
-        <div>
-          <a class="footer-brand" href="#accueil"><span class="brand-mark" aria-hidden="true">KH</span><span>Killian <strong>Hoyez</strong></span></a>
-          <p class="footer-credit">Portfolio personnel — étudiant en BTS SIO, option SISR.<br>Designed & built by Killian Hoyez.</p>
-        </div>
-        <div><p class="footer-label">Navigation</p><nav class="footer-nav" aria-label="Navigation de pied de page"><a href="#accueil">00 / Accueil</a><a href="#apropos">01 / À propos</a><a href="#competences">02 / Compétences</a><a href="#parcours">03 / Parcours</a><a class="dossier-link" href="#dossier-bts">04 / Dossier BTS</a><a href="#contact">05 / Contact</a></nav></div>
-        <div><p class="footer-label">Retrouver mon travail</p><div class="footer-socials">
-          <a href="https://github.com/hoyezkillian" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.04c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14.99 1.7 2.59 1.2 3.22.92.1-.71.39-1.2.7-1.48-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.06 1.15a10.66 10.66 0 0 1 5.57 0c2.12-1.45 3.06-1.15 3.06-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.61 5.25-5.1 5.53.4.35.75 1.03.75 2.08V22c0 .29.2.63.76.52A11.1 11.1 0 0 0 12 .9Z"/></svg>GitHub</a>
-          <a href="https://www.linkedin.com/in/killian-hoyez" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.16 3.18a2.08 2.08 0 1 1-.02 4.16 2.08 2.08 0 0 1 .02-4.16ZM3.36 9h3.6v11.62h-3.6V9Zm5.84 0h3.45v1.59h.05c.48-.9 1.66-1.84 3.42-1.84 3.66 0 4.34 2.4 4.34 5.53v6.34h-3.6v-5.62c0-1.34-.02-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96v5.72H9.2V9Z"/></svg>LinkedIn</a>
-          <a href="mailto:hoyezkillian@gmail.com">Email</a>
-        </div></div>
+      <div class="wrap footer-inner">
+        <span>© 2026 Killian Hoyez · Saint-Herblain</span>
+        <nav aria-label="Liens de pied de page">
+          <a href="jury/jury.html" data-en="Jury view">Vue jury</a>
+          <a href="https://github.com/hoyezkillian" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/killian-hoyez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:hoyezkillian@gmail.com">E-mail</a>
+          <a href="#" data-en="Top ↑">Haut ↑</a>
+        </nav>
       </div>
-      <div class="wrap footer-bottom"><span>© <span id="year">2026</span> Killian Hoyez</span><span>Curiosité — Expérimentation — Informatique</span><button class="footer-top" type="button" id="footer-top">Retour en haut ↑</button></div>
     </footer>
-    <button class="back-top" id="back-top" type="button" aria-label="Remonter en haut de la page" hidden>↑</button>
-
-    <script src="index.js"></script>
+    <script src="assets/site.js" defer></script>
   </body>
 </html>

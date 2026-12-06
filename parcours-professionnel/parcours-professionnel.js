@@ -1,5 +1,6 @@
       const experiences = [
         {
+          slug: 'ihemi',
           company: 'Institut des Hautes Études du Ministère de l’Intérieur',
           location: 'Paris',
           logo: '../assets/companies/Capture d\'écran 2026-10-07 110959.png',
@@ -23,6 +24,7 @@
           technicalNote: 'Ces exercices m’ont aidé à comprendre les enjeux de continuité et de coordination autour d’un système d’information en situation de crise. Le travail autour des baies de brassage m’a permis de mieux situer leur rôle dans l’infrastructure réseau, sans présumer de l’administration d’outils ou de matériels non précisés.'
         },
         {
+          slug: 'tibco',
           company: 'TIBCO',
           location: 'Le Mans',
           logo: '../assets/companies/tibco.png',
@@ -45,6 +47,7 @@
           technicalNote: 'Ces missions m’ont permis de mieux comprendre le cycle de maintenance d’un poste : préparer sa configuration, appliquer des mises à jour et tenir compte des périphériques comme des besoins de la personne qui l’utilise. J’ai aussi découvert les étapes de diagnostic et d’assistance dans un contexte de support.'
         },
         {
+          slug: 'mantes',
           company: 'Mairie de Mantes-la-Jolie',
           location: 'Mantes-la-Jolie',
           logo: '../assets/companies/Capture d\'écran 2026-10-07 111341.png',
@@ -67,81 +70,99 @@
         }
       ];
 
-      const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      })[character]);
-      const stack = document.querySelector('#experience-stack');
-      const count = document.querySelector('#experience-count');
-      const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-      if (count) count.textContent = String(experiences.length).padStart(2, '0');
-
-      if (stack) {
-        stack.innerHTML = experiences.map((experience, index) => {
-          const number = String(index + 1).padStart(2, '0');
-          const progress = Math.round(((index + 1) / experiences.length) * 100);
-          const logo = `<img src="${escapeHTML(experience.logo)}" alt="Logo de ${escapeHTML(experience.company)}" loading="lazy" decoding="async" />`;
-          const periods = experience.periods.map((period) => `
-            <div class="period-row"><time datetime="${escapeHTML(period.startISO)}">${escapeHTML(period.start)}</time><span aria-hidden="true">→</span><time datetime="${escapeHTML(period.endISO)}">${escapeHTML(period.end)}</time></div>
-          `).join('');
-          return `
-            <div class="step-trigger" data-step-trigger="${index}" aria-hidden="true"></div>
-            <article class="experience-slide" data-experience-index="${index}" aria-labelledby="experience-title-${number}" style="--slide-order:${index + 1};--pin-top:${98 + index * 16}px">
-              <div class="experience-card">
-                <div class="experience-identity">
-                  <div class="step-label"><span>ÉTAPE / ${number}</span><strong>${String(experiences.length).padStart(2, '0')}</strong></div>
-                  <div class="company-logo">${logo}</div>
-                  <p class="company-type">Expérience professionnelle</p>
-                  <h2 id="experience-title-${number}">${escapeHTML(experience.company)}</h2>
-                  <p class="company-location">${escapeHTML(experience.location)}</p>
-                  <div class="period-list" role="group" aria-label="Période${experience.periods.length > 1 ? 's' : ''} de l’expérience">${periods}</div>
-                </div>
-                <div class="experience-details">
-                  <p class="experience-summary">${escapeHTML(experience.description)}</p>
-                  <div class="detail-rule" aria-hidden="true"></div>
-                  <div class="detail-grid">
-                    <section class="detail-group" aria-labelledby="missions-${number}">
-                      <h3 id="missions-${number}">Missions</h3>
-                      <ul class="mission-list">${experience.missions.map((mission) => `<li>${escapeHTML(mission)}</li>`).join('')}</ul>
-                    </section>
-                    <section class="detail-group" aria-labelledby="knowledge-${number}">
-                      <h3 id="knowledge-${number}">Connaissances développées</h3>
-                      <div class="knowledge-list">${experience.knowledge.map((item) => `<span class="knowledge-tag">${escapeHTML(item)}</span>`).join('')}</div>
-                    </section>
-                  </div>
-                  <aside class="technical-note"><h3>Lecture technique</h3><p>${escapeHTML(experience.technicalNote)}</p></aside>
-                  <div class="experience-card-foot"><span>Parcours / ${number}</span><div class="progress-track" role="meter" aria-label="Progression du parcours" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}"><span style="--progress:${progress}%"></span></div><span>${number} / ${String(experiences.length).padStart(2, '0')}</span></div>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-
-      const slides = [...document.querySelectorAll('.experience-slide')];
-      if (!reducedMotion && 'IntersectionObserver' in window) {
-        document.documentElement.classList.add('motion-ready');
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
-        slides.forEach((slide) => revealObserver.observe(slide));
-
-        const setCurrentSlide = (activeIndex) => {
-          slides.forEach((slide, index) => {
-            slide.classList.toggle('is-current', index === activeIndex);
-            slide.classList.toggle('is-past', index < activeIndex);
-          });
-        };
-        const stepObserver = new IntersectionObserver((entries) => {
-          const activeSteps = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-          if (!activeSteps.length) return;
-          const activeIndex = Number(activeSteps[activeSteps.length - 1].target.dataset.stepTrigger);
-          setCurrentSlide(activeIndex);
-        }, { threshold: 0, rootMargin: '-26% 0px -58% 0px' });
-        document.querySelectorAll('[data-step-trigger]').forEach((trigger) => stepObserver.observe(trigger));
-      } else {
-        slides.forEach((slide) => slide.classList.add('is-visible'));
-      }
+// Version anglaise, dans le même ordre que experiences (le français reste la source lue par la Vue Jury)
+const experiencesEn = [
+  {
+    "description": "An immersion in crisis exercises based on cyber-attack scenarios, plus hands-on IT support and system management, notably around patch panels.",
+    "missions": [
+      "Discover the IT environments of a professional organisation.",
+      "Take part in IT support and system management.",
+      "Observe how crisis exercises around cyber-attack scenarios are organised.",
+      "Discover infrastructure components, including patch panels."
+    ],
+    "knowledge": [
+      "Managing an IS during a crisis",
+      "IT support",
+      "Role of patch panels",
+      "Working in a sensitive environment"
+    ],
+    "technicalNote": "These exercises helped me understand continuity and coordination around an information system in a crisis. Working around patch panels helped me place their role in the network infrastructure, without assuming administration of tools or equipment that was not specified."
+  },
+  {
+    "description": "Hands-on technical support for computers and printers: updates, configuration and user assistance.",
+    "missions": [
+      "Work on IT hardware.",
+      "Update and configure PCs.",
+      "Update and configure printers.",
+      "Take part in technical support and user assistance."
+    ],
+    "knowledge": [
+      "Workstation preparation and setup",
+      "IT maintenance",
+      "User assistance",
+      "Link between hardware, settings and usage"
+    ],
+    "technicalNote": "These tasks helped me understand a workstation’s maintenance cycle: preparing its configuration, applying updates and taking into account peripherals and the needs of the person using it. I also discovered the diagnosis and assistance steps of a support team."
+  },
+  {
+    "description": "A first immersion in running an IT infrastructure: handling user tickets, taking part in maintenance and discovering real network issues.",
+    "missions": [
+      "Handle tickets and help support users.",
+      "Take part in maintenance and monitoring of the IT infrastructure.",
+      "Discover VLANs, routing and layer-2 loops with STP."
+    ],
+    "knowledge": [
+      "User ticket management",
+      "Network segmentation with VLANs",
+      "Routing between networks",
+      "STP and layer-2 loop prevention"
+    ],
+    "technicalNote": "This experience linked several networking notions to a real professional environment: VLANs segment networks, routing lets them talk to each other, and STP helps prevent layer-2 loops. It also showed me the link between user support and infrastructure monitoring."
+  }
+];
+const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[character]);
+// Texte français affiché + anglais dans data-en (échappé deux fois : HTML puis attribut)
+const both = (fr, en) => `data-en="${escapeHTML(escapeHTML(en))}">${escapeHTML(fr)}`;
+const stack = document.querySelector('#experience-stack');
+const count = document.querySelector('#experience-count');
+const total = String(experiences.length).padStart(2, '0');
+if (count) count.textContent = total;
+// Sommaire en haut de page : un lien direct vers chaque stage
+const index = document.querySelector('#experience-index');
+if (index) {
+  index.innerHTML = experiences.map((experience, i) => `
+    <li><a class="row-title" href="#stage-${escapeHTML(experience.slug)}">${escapeHTML(experience.company)}</a>
+      <span class="row-meta">${escapeHTML(experience.periods[0].startISO.slice(0, 4))}</span>
+      <p class="row-desc">${escapeHTML(experience.location)}</p></li>`).join('');
+}
+if (stack) {
+  stack.innerHTML = experiences.map((experience, index) => {
+    const en = experiencesEn[index];
+    const number = String(index + 1).padStart(2, '0');
+    const periods = experience.periods.map((period) => `<div class="period-row"><time datetime="${escapeHTML(period.startISO)}">${escapeHTML(period.start)}</time><span aria-hidden="true">→</span><time datetime="${escapeHTML(period.endISO)}">${escapeHTML(period.end)}</time></div>`).join('');
+    return `
+      <article class="experience-slide" id="stage-${escapeHTML(experience.slug)}" aria-labelledby="experience-title-${number}">
+        <p class="label" data-en="Internship ${number} / ${total}">Stage ${number} / ${total}</p>
+        <div class="experience-card">
+          <div class="experience-identity">
+            <div class="company-logo"><img src="${escapeHTML(experience.logo)}" alt="Logo ${escapeHTML(experience.company)}" loading="lazy" decoding="async"></div>
+            <h2 id="experience-title-${number}">${escapeHTML(experience.company)}</h2>
+            <p class="company-location">${escapeHTML(experience.location)}</p>
+            <div class="period-list">${periods}</div>
+          </div>
+          <div class="experience-details">
+            <p class="experience-summary" ${both(experience.description, en.description)}</p>
+            <section class="detail-group"><h3 data-en="Tasks">Missions</h3>
+              <ul class="mission-list">${experience.missions.map((mission, i) => `<li ${both(mission, en.missions[i])}</li>`).join('')}</ul>
+            </section>
+            <section class="detail-group"><h3 data-en="Skills developed">Connaissances développées</h3>
+              <p class="knowledge-list">${experience.knowledge.map((item, i) => `<span class="knowledge-tag" ${both(item, en.knowledge[i])}</span>`).join('')}</p>
+            </section>
+            <aside class="technical-note"><h3 data-en="Technical takeaway">Lecture technique</h3><p ${both(experience.technicalNote, en.technicalNote)}</p></aside>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}

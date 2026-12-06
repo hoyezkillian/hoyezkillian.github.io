@@ -13,6 +13,8 @@ const required = (root, selector, source) => {
 };
 
 const fetchText = async (url, label) => {
+  // Ouverte en file://, le navigateur bloque fetch : on lit la copie de jury/sources.js
+  if (location.protocol === 'file:' && window.JURY_SOURCES?.[label] !== undefined) return window.JURY_SOURCES[label];
   const response = await fetch(url);
   if (!response.ok) throw new Error(`Chargement de ${label} impossible (${response.status}).`);
   return response.text();
@@ -39,7 +41,11 @@ const renderProjectCard = ({ title, href, descriptions, status, technologies, co
   <article class="project-card">
     <h3><a href="${escapeHTML(href)}">${escapeHTML(title)}</a></h3>
     ${descriptions.map((description) => `<p>${escapeHTML(description)}</p>`).join('')}
-    <p class="project-meta"><strong>Statut</strong> · ${escapeHTML(status)} · <strong>Technologies</strong> · ${escapeHTML(technologies || '—')} · <strong>Compétences</strong> · ${escapeHTML(competencies || '—')}</p>
+    <dl class="project-meta">
+      <dt>Statut</dt><dd>${escapeHTML(status)}</dd>
+      <dt>Technologies</dt><dd>${escapeHTML(technologies || '—')}</dd>
+      <dt>Compétences</dt><dd>${escapeHTML(competencies || '—')}</dd>
+    </dl>
   </article>
 `;
 
@@ -127,7 +133,7 @@ const renderAbout = (data, homeDocument) => {
   const contactLinks = [
     makeExternalAnchor(data.contact.github, 'GitHub'),
     makeExternalAnchor(data.contact.linkedin, 'LinkedIn'),
-    `<a href="../${escapeHTML(data.about.cv)}">CV PDF</a>`
+    `<a href="../${escapeHTML(data.about.cv)}" target="_blank" rel="noopener noreferrer">CV PDF</a>`
   ];
 
   document.querySelector('#page-name').textContent = name;
@@ -271,16 +277,6 @@ const renderWatch = (watchDocument) => {
   `).join('');
 };
 
-const renderEducation = (education) => {
-  document.querySelector('#education-list').innerHTML = education.map((item) => `
-    <article class="education-card">
-      <p class="education-date">${escapeHTML(item.date)}</p>
-      <h3>${escapeHTML(item.title)}</h3>
-      <p>${escapeHTML([item.detail, item.location, item.result].filter(Boolean).join(' · '))}</p>
-    </article>
-  `).join('');
-};
-
 const renderCertifications = (certificationDocument) => {
   const status = plainText(required(certificationDocument, '.certification-card .section-number', 'certifications/certifications.html'));
   const title = plainText(required(certificationDocument, '.certification-card h2', 'certifications/certifications.html'));
@@ -295,9 +291,69 @@ const renderContact = (data) => {
     `<a href="mailto:${escapeHTML(data.contact.email)}">${escapeHTML(data.contact.email)}</a>`,
     makeExternalAnchor(data.contact.github, 'GitHub'),
     makeExternalAnchor(data.contact.linkedin, 'LinkedIn'),
-    `<a href="../${escapeHTML(data.about.cv)}">CV PDF</a>`
+    `<a href="../${escapeHTML(data.about.cv)}" target="_blank" rel="noopener noreferrer">CV PDF</a>`
   ];
   document.querySelector('#contact-links').innerHTML = `<div class="inline-links">${links.join('')}</div>`;
+};
+
+// « En bref » : les repères clés en cases, puis le portfolio en chiffres
+const renderFacts = (data, homeDocument, counts) => {
+  const availability = plainText(required(homeDocument, '.availability', 'index.html'));
+  const facts = [...data.about.facts, { label: 'Recherche', value: availability }];
+  document.querySelector('#facts').innerHTML = facts.map((fact) => `
+    <div><p class="fact-label">${escapeHTML(fact.label)}</p><p class="fact-value">${escapeHTML(fact.value)}</p></div>
+  `).join('');
+  document.querySelector('#facts-count').textContent =
+    `${counts.internships} stages · ${counts.projects} réalisations documentées · ${counts.watch} sujet de veille · ${counts.skills} domaines de compétences`;
+};
+
+// Stages : tout le contenu de la page Parcours (missions, acquis, lecture technique)
+const renderInternships = () => {
+  const slides = [...required(document, '#experience-stack', 'parcours-professionnel.js').querySelectorAll('.experience-slide')];
+  document.querySelector('#internship-list').innerHTML = slides.map((slide) => {
+    const periods = [...slide.querySelectorAll('.period-row')].map((row) => {
+      const [start, end] = [...row.querySelectorAll('time')].map(plainText);
+      return `${start} – ${end}`;
+    }).join(' · ');
+    const missions = [...slide.querySelectorAll('.mission-list li')].map((item) => `<li>${escapeHTML(plainText(item))}</li>`).join('');
+    const knowledge = [...slide.querySelectorAll('.knowledge-tag')].map(plainText).join(' · ');
+    return `
+      <article class="internship-card">
+        <header>
+          <h3>${escapeHTML(plainText(required(slide, '.experience-identity h2', 'parcours-professionnel.js')))}</h3>
+          <p class="journal-meta">${escapeHTML(plainText(required(slide, '.company-location', 'parcours-professionnel.js')))} · ${escapeHTML(periods)}</p>
+        </header>
+        <p>${escapeHTML(plainText(required(slide, '.experience-summary', 'parcours-professionnel.js')))}</p>
+        <div class="internship-columns">
+          <div><p class="fact-label">Missions</p><ul>${missions}</ul></div>
+          <div><p class="fact-label">Connaissances développées</p><p>${escapeHTML(knowledge)}</p>
+            <p class="fact-label">Ce que j'en retiens</p><p>${escapeHTML(plainText(slide.querySelector('.technical-note p')))}</p></div>
+        </div>
+      </article>`;
+  }).join('');
+  return slides.length;
+};
+
+// Tableau E5 : copie du tableau de la page E5 (cases vides affichées « — »)
+const renderE5 = (e5Document) => {
+  const table = required(e5Document, 'table', 'e5/e5.html');
+  document.querySelector('#e5-status').textContent = `Statut : ${plainText(required(table, 'caption', 'e5/e5.html'))}`;
+  const head = [...table.querySelectorAll('thead th')].map((cell) => `<th scope="col">${escapeHTML(plainText(cell))}</th>`).join('');
+  const rows = [...table.querySelectorAll('tbody tr')].map((row) =>
+    `<tr>${[...row.cells].map((cell) => `<td>${escapeHTML(plainText(cell)) || '—'}</td>`).join('')}</tr>`).join('');
+  document.querySelector('#e5-table').innerHTML = `<table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+};
+
+// Veille : standards NIST et bilan personnel
+const renderWatchDetails = (watchDocument) => {
+  const standards = [...watchDocument.querySelectorAll('.standard-card')].map((card) => {
+    const detail = (label) => plainText([...card.querySelectorAll('.standard-detail')]
+      .find((item) => fold(plainText(item.querySelector('span'))) === fold(label))?.querySelector('strong'));
+    return `<tr><td><strong>${escapeHTML(plainText(card.querySelector('.standard-id')))}</strong></td><td>${escapeHTML(plainText(card.querySelector('h3')))}</td><td>${escapeHTML(plainText(card.querySelector('.status')))}</td><td>${escapeHTML(detail('Rôle'))}</td><td>${escapeHTML(detail('Transition'))}</td></tr>`;
+  }).join('');
+  document.querySelector('#watch-standards').innerHTML = `<table><thead><tr><th scope="col">Norme</th><th scope="col">Algorithme</th><th scope="col">Type</th><th scope="col">Rôle</th><th scope="col">Transition</th></tr></thead><tbody>${standards}</tbody></table>`;
+  document.querySelector('#watch-summary').innerHTML = [...watchDocument.querySelectorAll('#bilan .summary-copy p')]
+    .map((paragraph) => `<p>${escapeHTML(plainText(paragraph))}</p>`).join('');
 };
 
 const showLoadError = (error) => {
@@ -320,13 +376,15 @@ Promise.all([
 ]).then(([data, homeDocument, vmDocument, shopDocument, watchDocument, e5Document, certificationDocument]) => {
   renderAbout(data, homeDocument);
   renderJourney(data.education, getExperiences());
+  const internships = renderInternships();
   const projects = getProjectSources(vmDocument, shopDocument);
   document.querySelector('#training-projects').innerHTML = projects.vmProjects.map(renderProjectCard).join('');
   document.querySelector('#personal-projects').innerHTML = renderProjectCard(projects.shopProject);
   renderSkills(data.skills);
-  document.querySelector('#e5-status').textContent = plainText(required(e5Document, 'table caption', 'e5/e5.html'));
+  renderE5(e5Document);
   renderWatch(watchDocument);
-  renderEducation(data.education);
+  renderWatchDetails(watchDocument);
+  renderFacts(data, homeDocument, { internships, projects: projects.vmProjects.length + 1, watch: 1, skills: data.skills.length });
   renderCertifications(certificationDocument);
   renderContact(data);
 }).catch(showLoadError);
