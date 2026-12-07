@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0b0a">
+    <meta name="description" content="Homelab : un vieux portable Acer transformé en serveur Linux Mint, avec SSH par clé, pare-feu ufw, Cockpit, Docker et l'agent Dash-safety.">
+    <title>Monter mon homelab — Killian Hoyez</title>
+    <link rel="icon" type="image/jpeg" href="https://imgs.search.brave.com/HBXkOZFEcLMCjWeNFne8ZSruWmKytpFtZ07hPt8DIpE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzU1Lzgy/LzFhLzU1ODIxYTYy/YWY2NDJhYzE4MDdh/ODk4ODQ1OWQ3YzFl/LmpwZw">
+    <script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem('theme')}catch{}})()||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')</script>
+    <link rel="stylesheet" href="../assets/site.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KH</span>Killian Hoyez</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="../dossier-bts/dossier-bts.html" data-en="BTS file">Dossier BTS</a>
+          <a href="../projets/projets.html" aria-current="page" data-en="Projects">Projets</a>
+          <a href="../parcours-professionnel/parcours-professionnel.html" data-en="Background">Parcours</a>
+          <a href="../veille/veille.html" data-en="Tech watch">Veille</a>
+          <a href="../assets/CV.pdf" target="_blank" rel="noopener noreferrer" data-en="Résumé ↗">CV ↗</a>
+        </nav>
+        <div class="header-tools">
+          <button class="icon-button" type="button" data-lang-toggle>EN</button>
+          <button class="icon-button" type="button" data-theme-toggle></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="project-hero page-hero tile-field" aria-labelledby="page-title"><div class="wrap hero-layout"><div class="hero-copy"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html" aria-label="Accueil">~</a><span aria-hidden="true">/</span><a href="../projets/projets.html">projets</a><span aria-hidden="true">/</span><span aria-current="page">homelab</span></nav><h1 id="page-title" data-en="Building my &lt;span&gt;homelab.&lt;/span&gt;">Monter mon <span>homelab.</span></h1><p class="hero-lede" data-en="An old Acer laptop turned into a Linux Mint server that I run remotely: fixed IP, key-only SSH, ufw firewall, Cockpit, Docker and my own monitoring agent, Dash-safety.">Un vieux portable Acer transformé en serveur Linux Mint, administré à distance : IP fixe, SSH par clé, pare-feu ufw, Cockpit, Docker et mon propre agent de surveillance, Dash-safety.</p><p class="lang-note">The full article below is currently available in French only.</p><div class="hero-actions"><a class="button button-primary" href="#etape-1">Voir le projet <span aria-hidden="true">&#8595;</span></a><a class="button" href="projets.html">Retour aux projets <span aria-hidden="true">&#8592;</span></a></div></div><aside class="hero-panel" aria-label="Repères du projet"><span class="panel-label">Projet / Personnel</span><div class="hero-stat"><strong>03</strong><span>étapes<br>documentées</span></div><div class="hero-metrics"><span><b>06</b> services en place</span><span><b>01</b> bug corrigé</span><span><b>07</b> captures</span></div><span class="panel-foot">Linux Mint · SSH · Docker<br>Projet personnel fonctionnel, décembre 2026</span></aside></div></section>
+      <section class="section project-detail" id="presentation" aria-labelledby="presentation-title"><div class="wrap"><div class="section-heading"><div><span class="section-number">PRÉSENTATION</span><p class="eyebrow">Objectif et architecture</p><h2 id="presentation-title" data-en="A server at home, run from my PC">Un serveur à la maison, piloté depuis mon PC</h2></div><p class="section-note">Donner une seconde vie à un portable qui ne servait plus : un serveur allumé en continu, capot fermé, que j'administre depuis mon PC principal sans écran ni clavier branchés dessus.</p></div><div class="project-overview"><p><strong>Technologies :</strong> Linux Mint 22.3 Xfce, Rufus, BIOS UEFI, DHCP (bail statique sur box SFR), OpenSSH et clés ed25519, ufw, systemd, Cockpit, Docker, Dash-safety (Go).</p><p><strong>Architecture :</strong> box SFR ⇄ Ethernet ⇄ acer-serveur (192.168.1.37). Depuis le PC Windows : SSH par clé pour le terminal, Cockpit sur le port 9090 pour l'administration web, et un tunnel SSH vers l'agent Dash-safety, qui n'écoute que sur 127.0.0.1. Le pare-feu n'ouvre que SSH et Cockpit, et seulement au réseau local ; aucun port n'est ouvert sur Internet.</p></div></div></section>
+
+      <section class="section section-contrast project-detail tile-field" id="etape-1" aria-labelledby="etape-1-title"><div class="wrap"><div class="section-heading"><div><span class="section-number">01 / INSTALLATION</span><p class="eyebrow">Étape 1</p><h2 id="etape-1-title" data-en="Installing Linux Mint">Installer Linux Mint</h2></div><p class="section-note">Choix du système, clé USB démarrable, démarrage sur la clé et installation sur l'eMMC de 32 Go.</p></div><div class="project-step-content">
+        <p class="project-objective"><strong>Objectif.</strong> <span class="objective-main">Je voulais un serveur Linux avec une interface graphique, sur un Acer Aspire 1 modeste : Celeron N3350, 4 Go de RAM, eMMC de 32 Go.</span> Debian sans interface et Arch Linux ont été écartés ; Linux Mint Xfce combine un bureau léger et une base Ubuntu LTS suivie jusqu'en 2029.</p>
+        <h3>Actions réalisées</h3>
+        <ol class="project-substeps">
+          <li><h4>Sauvegarder puis préparer la clé</h4><p>L'installation efface le disque de l'Acer et Rufus efface la clé : j'ai d'abord copié leurs fichiers sur mon PC. Rufus a ensuite écrit l'ISO de Linux Mint 22.3 Xfce en GPT / UEFI, sans persistance, en mode Image ISO.</p><figure><img src="../assets/projets/homelab/rufus-mode-iso.jpg" alt="Rufus propose le mode Image ISO pour une image ISOHybrid" loading="lazy"><figcaption>Rufus : mode Image ISO, le mode DD restant la solution de secours.</figcaption></figure></li>
+          <li><h4>Démarrer sur la clé</h4><p>Sur les Acer, le menu de démarrage est désactivé par défaut : F2 ouvre le BIOS, où j'ai activé « F12 Boot Menu », puis F12 au redémarrage pour choisir la clé. Le bureau d'essai a permis de vérifier l'Ethernet et l'écran avant d'effacer quoi que ce soit.</p><figure><img src="../assets/projets/homelab/grub-cle-usb.jpg" alt="Menu GRUB de la clé Linux Mint 22.3 Xfce" loading="lazy"><figcaption>Menu GRUB de la clé : première ligne, sans le mode compatibilité.</figcaption></figure></li>
+          <li><h4>Installer le système</h4><p>Disque entièrement effacé, sans LVM ni chiffrement, nom d'hôte <code>acer-serveur</code>, mot de passe solide. Le dossier personnel n'est pas chiffré : il ne serait déchiffré qu'après une connexion par mot de passe, ce qui empêcherait la connexion SSH par clé.</p></li>
+          <li><h4>Empêcher la mise en veille</h4><p>Un portable se met en veille capot fermé. Un fichier dans <code>/etc/systemd/logind.conf.d/</code> ignore le capot, et <code>systemctl mask</code> rend la veille impossible, même sans session ouverte.</p></li>
+        </ol>
+        <aside class="project-overview" style="margin-top:32px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Points d'attention / difficultés rencontrées</h3><p><strong>Problème :</strong> mon premier téléchargement était un fichier <code>.torrent</code> de 30 Ko, et de l'édition Cinnamon, trop lourde pour 4 Go de RAM. <strong>Solution :</strong> téléchargement direct de l'ISO Xfce (environ 3 Go) depuis un miroir français, écrite avec Rufus plutôt que copiée à la main.</p></aside>
+        <aside class="project-overview" style="margin-top:16px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Compétences mises en œuvre</h3><p>Choix d'un système selon le matériel, création d'un support d'installation, configuration BIOS UEFI, installation de Linux, configuration de systemd.</p></aside>
+        <a class="button button-primary project-pdf" href="../assets/projets/homelab/Documentation-Homelab-Acer.pdf#page=3" target="_blank" rel="noopener noreferrer">Ouvrir la documentation (PDF) <span aria-hidden="true">↗</span></a>
+      </div></div></section>
+
+      <section class="section project-detail project-detail-light tile-field" id="etape-2" aria-labelledby="etape-2-title"><div class="wrap"><div class="section-heading"><div><span class="section-number">02 / RÉSEAU ET ACCÈS</span><p class="eyebrow">Étape 2</p><h2 id="etape-2-title" data-en="Fixed IP, SSH and firewall">IP fixe, SSH et pare-feu</h2></div><p class="section-note">Une adresse qui ne change plus, un accès à distance par clé et un pare-feu qui n'ouvre que le nécessaire.</p></div><div class="project-step-content">
+        <p class="project-objective"><strong>Objectif.</strong> <span class="objective-main">Je voulais administrer le serveur depuis mon PC, sans écran, avec un accès sûr dès le départ.</span> Rien ne devait être exposé sur Internet.</p>
+        <h3>Actions réalisées</h3>
+        <ol class="project-substeps">
+          <li><h4>Fixer l'adresse IP</h4><p><code>ip addr</code> et <code>ip route</code> ont montré l'adresse 192.168.1.37 et la box en 192.168.1.1. Plutôt que de fixer l'adresse sur Linux, j'ai créé un bail statique dans la box SFR à partir de l'adresse MAC de la carte Ethernet : aucun risque de conflit d'adresses.</p><figure><img src="../assets/projets/homelab/box-sfr.jpg" alt="Étiquette de la box SFR NB6VAC" loading="lazy"><figcaption>Box SFR NB6VAC (MAC, numéro de série et clé Wi-Fi floutés).</figcaption></figure></li>
+          <li><h4>Se connecter en SSH</h4><p>Installation d'<code>openssh-server</code>, puis première connexion depuis PowerShell avec <code>ssh killian@192.168.1.37</code> et validation de l'empreinte du serveur.</p></li>
+          <li><h4>Passer à une clé SSH</h4><p>Création d'une paire ed25519 sur le PC avec <code>ssh-keygen</code>, envoi de la clé publique dans <code>~/.ssh/authorized_keys</code>, puis <code>PasswordAuthentication no</code> et <code>PermitRootLogin no</code> dans un fichier de <code>sshd_config.d</code>. Une seconde session a vérifié l'accès avant de fermer la première.</p><figure><img src="../assets/projets/homelab/ssh-keygen-erreur.png" alt="ssh-keygen attend un nom de fichier" loading="lazy"><figcaption>Une erreur instructive : la commande suivante collée pendant que ssh-keygen attendait une réponse.</figcaption></figure></li>
+          <li><h4>Activer le pare-feu</h4><p>ufw refuse tout en entrée, sauf les ports 22 (SSH) et 9090 (Cockpit) depuis 192.168.1.0/24. Le port 22 est autorisé avant <code>ufw enable</code> pour ne pas couper la session en cours.</p></li>
+        </ol>
+        <aside class="project-overview" style="margin-top:32px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Points d'attention / difficultés rencontrées</h3><p><strong>Problème :</strong> <code>nmcli device reapply enp2s0f1.</code> répondait « Périphérique introuvable », et la commande d'envoi de la clé avait été collée au mauvais moment. <strong>Solution :</strong> retirer le point copié avec la commande, annuler avec Ctrl + C, et attendre le retour de l'invite avant de coller la suite.</p></aside>
+        <aside class="project-overview" style="margin-top:16px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Compétences mises en œuvre</h3><p>Adressage IP privé, DHCP et bail statique, administration à distance avec SSH, authentification par clé, durcissement d'OpenSSH, filtrage avec ufw.</p></aside>
+        <a class="button button-primary project-pdf" href="../assets/projets/homelab/Documentation-Homelab-Acer.pdf#page=8" target="_blank" rel="noopener noreferrer">Ouvrir la documentation (PDF) <span aria-hidden="true">↗</span></a>
+      </div></div></section>
+
+      <section class="section section-contrast project-detail tile-field" id="etape-3" aria-labelledby="etape-3-title"><div class="wrap"><div class="section-heading"><div><span class="section-number">03 / SERVICES</span><p class="eyebrow">Étape 3</p><h2 id="etape-3-title" data-en="Cockpit, Docker and Dash-safety">Cockpit, Docker et Dash-safety</h2></div><p class="section-note">Une interface d'administration, un moteur de conteneurs et la surveillance du serveur par mon propre outil.</p></div><div class="project-step-content">
+        <p class="project-objective"><strong>Objectif.</strong> <span class="objective-main">Je voulais superviser le serveur et y faire tourner l'agent de Dash-safety, le dashboard de surveillance que je développe.</span> L'agent devait tourner en permanence sans jamais exposer son jeton d'accès.</p>
+        <h3>Actions réalisées</h3>
+        <ol class="project-substeps">
+          <li><h4>Installer Cockpit</h4><p><code>cockpit.socket</code> activé, accès sur <code>https://192.168.1.37:9090</code> avec le compte Linux. Cockpit a reconnu la machine et signalé un service en échec.</p><figure><img src="../assets/projets/homelab/cockpit-apercu.jpg" alt="Tableau de bord Cockpit du serveur" loading="lazy"><figcaption>Cockpit : Acer Aspire A114-31 sous Linux Mint 22.3 (identifiant machine flouté).</figcaption></figure></li>
+          <li><h4>Corriger le service en échec</h4><p><code>casper-md5check</code> vérifie l'ISO quand Mint tourne depuis la clé ; une fois installé, il échoue à chaque démarrage. Désactivé, puis <code>systemctl reset-failed</code>.</p><figure><img src="../assets/projets/homelab/cockpit-casper.jpg" alt="Journal du service casper-md5check dans Cockpit" loading="lazy"><figcaption>Le journal du service : l'ISO n'existe plus.</figcaption></figure></li>
+          <li><h4>Installer Docker</h4><p><code>docker.io</code> et <code>docker-compose-v2</code>, test avec <code>hello-world</code>. Point retenu : un port publié par Docker contourne ufw, il faudra publier sur <code>127.0.0.1</code> les services qui doivent rester locaux.</p></li>
+          <li><h4>Déployer Dash-safety en service</h4><p>Un script d'installation crée un utilisateur système sans droits et un service systemd durci. L'agent n'écoute que sur <code>127.0.0.1:8484</code> ; je l'ouvre depuis mon PC par un tunnel SSH (<code>ssh -L 8485:127.0.0.1:8484</code>).</p><figure><img src="../assets/projets/homelab/dash-safety-avant-correctif.png" alt="Le serveur dans Dash-safety, avec quatre alertes de pare-feu" loading="lazy"><figcaption>Premier affichage : quatre fausses alertes, corrigées en version 0.5.4.</figcaption></figure></li>
+        </ol>
+        <aside class="project-overview" style="margin-top:32px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Points d'attention / difficultés rencontrées</h3><p><strong>Problème :</strong> Dash-safety signalait firewalld, nftables et fail2ban comme « pare-feu désactivés » alors qu'ufw était actif : <code>systemctl is-active</code> répond « inactive » même pour un service non installé. <strong>Solution :</strong> lire <code>LoadState</code> pour ignorer ce qui n'est pas installé, ne plus signaler nftables quand ufw (qui s'en sert) est actif, ajouter un test unitaire et publier la version 0.5.4.</p></aside>
+        <aside class="project-overview" style="margin-top:16px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Compétences mises en œuvre</h3><p>Supervision avec Cockpit, lecture des journaux systemd, conteneurisation avec Docker, déploiement d'un service systemd, tunnel SSH, diagnostic et correction d'un bug en Go.</p></aside>
+        <a class="button button-primary project-pdf" href="../assets/projets/homelab/Documentation-Homelab-Acer.pdf#page=11" target="_blank" rel="noopener noreferrer">Ouvrir la documentation (PDF) <span aria-hidden="true">↗</span></a>
+      </div></div></section>
+
+      <section class="section project-detail" id="securite" aria-labelledby="securite-title"><div class="wrap"><div class="section-heading"><div><span class="section-number">SÉCURITÉ</span><p class="eyebrow">Ce qu'il faut retenir</p><h2 id="securite-title" data-en="Lessons learned">Les leçons du projet</h2></div><p class="section-note">Les mesures prises pour qu'un serveur à la maison ne devienne pas une porte d'entrée.</p></div><div class="project-overview"><p>Connexion SSH par clé uniquement, root interdit à distance, pare-feu qui n'ouvre que SSH et Cockpit au réseau local, aucun port ouvert sur la box, agent de surveillance limité à <code>127.0.0.1</code> et joint par tunnel SSH, service dédié sans droits. Les scripts sont relus avant d'être lancés en root, et les captures de cette page sont floutées (clé Wi-Fi, adresse MAC, numéros de série).</p><p>Limites connues : le serveur dépend du courant et de la box, et l'eMMC de 32 Go ne peut accueillir ni sauvegardes ni vidéos. Prochaines étapes : accès depuis l'extérieur avec Tailscale, sans ouvrir de port, et un disque externe pour les sauvegardes.</p></div></div></section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Killian Hoyez · Saint-Herblain</span>
+        <nav aria-label="Liens de pied de page">
+          <a href="../jury/jury.html" data-en="Jury view">Vue jury</a>
+          <a href="https://github.com/hoyezkillian" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/killian-hoyez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:hoyezkillian@gmail.com">E-mail</a>
+          <a href="#" data-en="Top ↑">Haut ↑</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="projets.js"></script>
+    <script src="../assets/site.js" defer></script>
+  </body>
+</html>

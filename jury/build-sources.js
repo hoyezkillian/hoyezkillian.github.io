@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
-const files = ['data/index.json', 'index.html', 'projets/vm-infra.html', 'projets/keywoz-shop.html', 'projets/bot-discord-claude.html',
+const files = ['data/index.json', 'index.html', 'projets/vm-infra.html', 'projets/keywoz-shop.html', 'projets/bot-discord-claude.html', 'projets/homelab.html',
   'veille/veillePQC.html', 'e5/e5.html', 'certifications/certifications.html'];
 const sources = Object.fromEntries(files.map((file) => [file, fs.readFileSync(path.join(root, file), 'utf8')]));
 fs.writeFileSync(path.join(__dirname, 'sources.js'),

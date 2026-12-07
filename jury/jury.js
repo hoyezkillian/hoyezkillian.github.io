@@ -75,7 +75,7 @@ const technologyMatches = (technology, sectionText) => {
   return terms.some((term) => sectionText.includes(fold(term)));
 };
 
-const getProjectSources = (vmDocument, shopDocument, botDocument) => {
+const getProjectSources = (vmDocument, shopDocument, botDocument, homelabDocument) => {
   const vmTechText = plainText(required(vmDocument, '#presentation .project-overview p', 'projets/vm-infra.html'))
     .replace(/^Technologies\s*:\s*/i, '');
   const vmTechnologies = splitCommaList(vmTechText.replace(/\s+et\s+/i, ', '));
@@ -120,26 +120,30 @@ const getProjectSources = (vmDocument, shopDocument, botDocument) => {
     competencies: shopCompetencies.join(', ')
   };
 
-  const botSource = 'projets/bot-discord-claude.html';
-  const botStatusLines = required(botDocument, '.hero-panel .panel-foot', botSource)
-    .innerHTML.split(/<br\s*\/?>/i)
-    .map((line) => normalize(line.replace(/<[^>]*>/g, '')));
-  const botObjective = plainText(required(botDocument, '#etape-1 .project-objective .objective-main', botSource));
-  // Compétences des trois étapes, sans doublon.
-  const botCompetencies = [...new Set([...botDocument.querySelectorAll('.project-overview')]
-    .filter((card) => fold(plainText(card.querySelector('h3'))).startsWith('competences mises en'))
-    .flatMap((card) => splitCommaList(plainText(card.querySelector('p'))))
-    .map((item, index, items) => (index && /^\p{Lu}\p{Ll}/u.test(item) ? item[0].toLowerCase() + item.slice(1) : item)))];
-  const botProject = {
-    title: plainText(required(botDocument, 'title', botSource)).split('—')[0].trim(),
-    href: '../projets/bot-discord-claude.html',
-    descriptions: [plainText(required(botDocument, '#presentation .section-note', botSource)), botObjective],
-    status: botStatusLines[1] || botStatusLines[0],
-    technologies: plainText(required(botDocument, '#presentation .project-overview p', botSource))
-      .replace(/^Technologies\s*:\s*/i, '').replace(/\.$/, ''),
-    competencies: botCompetencies.join(', ')
+  // Projets documentés sur le même modèle (héros, présentation, étapes, compétences).
+  const documentedProject = (doc, source) => {
+    const statusLines = required(doc, '.hero-panel .panel-foot', source)
+      .innerHTML.split(/<br\s*\/?>/i)
+      .map((line) => normalize(line.replace(/<[^>]*>/g, '')));
+    const objective = plainText(required(doc, '#etape-1 .project-objective .objective-main', source));
+    // Compétences des trois étapes, sans doublon.
+    const competencies = [...new Set([...doc.querySelectorAll('.project-overview')]
+      .filter((card) => fold(plainText(card.querySelector('h3'))).startsWith('competences mises en'))
+      .flatMap((card) => splitCommaList(plainText(card.querySelector('p'))))
+      .map((item, index, items) => (index && /^\p{Lu}\p{Ll}/u.test(item) ? item[0].toLowerCase() + item.slice(1) : item)))];
+    return {
+      title: plainText(required(doc, 'title', source)).split('—')[0].trim(),
+      href: `../${source}`,
+      descriptions: [plainText(required(doc, '#presentation .section-note', source)), objective],
+      status: statusLines[1] || statusLines[0],
+      technologies: plainText(required(doc, '#presentation .project-overview p', source))
+        .replace(/^Technologies\s*:\s*/i, '').replace(/\.$/, ''),
+      competencies: competencies.join(', ')
+    };
   };
-  return { vmProjects, personalProjects: [botProject, shopProject] };
+  const botProject = documentedProject(botDocument, 'projets/bot-discord-claude.html');
+  const homelabProject = documentedProject(homelabDocument, 'projets/homelab.html');
+  return { vmProjects, personalProjects: [homelabProject, botProject, shopProject] };
 };
 
 const renderAbout = (data, homeDocument) => {
@@ -227,11 +231,11 @@ const renderJourney = (education, experiences) => {
 
 const applicationLinks = {
   'Création de sites': [['../projets/keywoz-shop.html', 'Keywoz Shop']],
-  'Projets personnels': [['../projets/bot-discord-claude.html', 'Bot Discord'], ['../projets/keywoz-shop.html', 'Keywoz Shop']],
+  'Projets personnels': [['../projets/homelab.html', 'Homelab'], ['../projets/bot-discord-claude.html', 'Bot Discord'], ['../projets/keywoz-shop.html', 'Keywoz Shop']],
   'TCP/IP': [['../projets/vm-infra.html#etape-1', 'Étape 1']],
   'DNS · DHCP': [['../projets/vm-infra.html#etape-1', 'Étape 1'], ['../projets/vm-infra.html#etape-2', 'Étape 2']],
   'Windows Server': [['../projets/vm-infra.html#etape-2', 'Étape 2']],
-  'Linux': [['../projets/vm-infra.html#etape-3', 'Étape 3'], ['../projets/bot-discord-claude.html#etape-1', 'Bot Discord']],
+  'Linux': [['../projets/vm-infra.html#etape-3', 'Étape 3'], ['../projets/bot-discord-claude.html#etape-1', 'Bot Discord'], ['../projets/homelab.html#etape-1', 'Homelab']],
   'Virtualisation': [['../projets/vm-infra.html#etape-1', 'Étape 1']],
   'Active Directory': [['../projets/vm-infra.html#etape-2', 'Étape 2']],
   'GPO': [['../projets/vm-infra.html#etape-2', 'Étape 2']],
@@ -391,14 +395,15 @@ Promise.all([
   fetchDocument('../projets/vm-infra.html', 'projets/vm-infra.html'),
   fetchDocument('../projets/keywoz-shop.html', 'projets/keywoz-shop.html'),
   fetchDocument('../projets/bot-discord-claude.html', 'projets/bot-discord-claude.html'),
+  fetchDocument('../projets/homelab.html', 'projets/homelab.html'),
   fetchDocument('../veille/veillePQC.html', 'veille/veillePQC.html'),
   fetchDocument('../e5/e5.html', 'e5/e5.html'),
   fetchDocument('../certifications/certifications.html', 'certifications/certifications.html')
-]).then(([data, homeDocument, vmDocument, shopDocument, botDocument, watchDocument, e5Document, certificationDocument]) => {
+]).then(([data, homeDocument, vmDocument, shopDocument, botDocument, homelabDocument, watchDocument, e5Document, certificationDocument]) => {
   renderAbout(data, homeDocument);
   renderJourney(data.education, getExperiences());
   const internships = renderInternships();
-  const projects = getProjectSources(vmDocument, shopDocument, botDocument);
+  const projects = getProjectSources(vmDocument, shopDocument, botDocument, homelabDocument);
   document.querySelector('#training-projects').innerHTML = projects.vmProjects.map(renderProjectCard).join('');
   document.querySelector('#personal-projects').innerHTML = projects.personalProjects.map(renderProjectCard).join('');
   renderSkills(data.skills);
