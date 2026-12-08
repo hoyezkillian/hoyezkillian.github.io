@@ -11,7 +11,7 @@
       }
       nodes.forEach(function (textNode) {
         terms.forEach(function (term) {
-          if (!textNode.parentNode || textNode.parentElement.closest("code, strong")) return;
+          if (!textNode || !textNode.parentNode || textNode.parentElement.closest("code, strong")) return;
           var parts = textNode.nodeValue.split(term);
           if (parts.length === 1) return;
           var fragment = document.createDocumentFragment();
@@ -24,8 +24,10 @@
               fragment.appendChild(mark);
             }
           });
+          // Garder le dernier morceau de texte pour les termes suivants (le fragment est vidé une fois inséré).
+          var last = fragment.lastChild;
           textNode.parentNode.replaceChild(fragment, textNode);
-          textNode = fragment.lastChild;
+          textNode = last && last.nodeType === Node.TEXT_NODE ? last : null;
         });
       });
     });

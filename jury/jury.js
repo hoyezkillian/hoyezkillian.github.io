@@ -75,7 +75,7 @@ const technologyMatches = (technology, sectionText) => {
   return terms.some((term) => sectionText.includes(fold(term)));
 };
 
-const getProjectSources = (vmDocument, shopDocument, botDocument, homelabDocument) => {
+const getProjectSources = (vmDocument, dashDocument, botDocument, homelabDocument) => {
   const vmTechText = plainText(required(vmDocument, '#presentation .project-overview p', 'projets/vm-infra.html'))
     .replace(/^Technologies\s*:\s*/i, '');
   const vmTechnologies = splitCommaList(vmTechText.replace(/\s+et\s+/i, ', '));
@@ -102,24 +102,6 @@ const getProjectSources = (vmDocument, shopDocument, botDocument, homelabDocumen
     };
   });
 
-  const shopTitle = plainText(required(shopDocument, 'title', 'projets/keywoz-shop.html'))
-    .split('—')[0].trim();
-  const shopTechs = [...shopDocument.querySelectorAll('#technologies .tool-card h3')].map(plainText);
-  const shopCompetencies = [...shopDocument.querySelectorAll('#technologies .keyword-box .tags > span')]
-    .map(plainText)
-    .filter((tag) => !shopTechs.some((technology) => fold(technology) === fold(tag)));
-  const shopStatus = textWithSpaces(required(shopDocument, '#avancement h2', 'projets/keywoz-shop.html'));
-  const shopSummary = plainText(required(shopDocument, '#presentation .section-note', 'projets/keywoz-shop.html'));
-  const shopObjective = plainText(required(shopDocument, '#presentation .concept-wide p', 'projets/keywoz-shop.html'));
-  const shopProject = {
-    title: shopTitle,
-    href: '../projets/keywoz-shop.html',
-    descriptions: [shopSummary, shopObjective],
-    status: shopStatus,
-    technologies: shopTechs.join(', '),
-    competencies: shopCompetencies.join(', ')
-  };
-
   // Projets documentés sur le même modèle (héros, présentation, étapes, compétences).
   const documentedProject = (doc, source) => {
     const statusLines = required(doc, '.hero-panel .panel-foot', source)
@@ -143,7 +125,8 @@ const getProjectSources = (vmDocument, shopDocument, botDocument, homelabDocumen
   };
   const botProject = documentedProject(botDocument, 'projets/bot-discord-claude.html');
   const homelabProject = documentedProject(homelabDocument, 'projets/homelab.html');
-  return { vmProjects, personalProjects: [homelabProject, botProject, shopProject] };
+  const dashProject = documentedProject(dashDocument, 'projets/dash-safety.html');
+  return { vmProjects, personalProjects: [dashProject, homelabProject, botProject] };
 };
 
 const renderAbout = (data, homeDocument) => {
@@ -230,12 +213,12 @@ const renderJourney = (education, experiences) => {
 };
 
 const applicationLinks = {
-  'Création de sites': [['../projets/keywoz-shop.html', 'Keywoz Shop']],
-  'Projets personnels': [['../projets/homelab.html', 'Homelab'], ['../projets/bot-discord-claude.html', 'Bot Discord'], ['../projets/keywoz-shop.html', 'Keywoz Shop']],
+  'Création de sites': [['../projets/dash-safety.html#etape-1', 'Dash-safety']],
+  'Projets personnels': [['../projets/dash-safety.html', 'Dash-safety'], ['../projets/homelab.html', 'Homelab'], ['../projets/bot-discord-claude.html', 'Bot Discord']],
   'TCP/IP': [['../projets/vm-infra.html#etape-1', 'Étape 1']],
   'DNS · DHCP': [['../projets/vm-infra.html#etape-1', 'Étape 1'], ['../projets/vm-infra.html#etape-2', 'Étape 2']],
   'Windows Server': [['../projets/vm-infra.html#etape-2', 'Étape 2']],
-  'Linux': [['../projets/vm-infra.html#etape-3', 'Étape 3'], ['../projets/bot-discord-claude.html#etape-1', 'Bot Discord'], ['../projets/homelab.html#etape-1', 'Homelab']],
+  'Linux': [['../projets/vm-infra.html#etape-3', 'Étape 3'], ['../projets/bot-discord-claude.html#etape-1', 'Bot Discord'], ['../projets/homelab.html#etape-1', 'Homelab'], ['../projets/dash-safety.html#etape-3', 'Dash-safety']],
   'Virtualisation': [['../projets/vm-infra.html#etape-1', 'Étape 1']],
   'Active Directory': [['../projets/vm-infra.html#etape-2', 'Étape 2']],
   'GPO': [['../projets/vm-infra.html#etape-2', 'Étape 2']],
@@ -393,17 +376,17 @@ Promise.all([
   fetchText('../data/index.json', 'data/index.json').then((text) => JSON.parse(text)),
   fetchDocument('../index.html', 'index.html'),
   fetchDocument('../projets/vm-infra.html', 'projets/vm-infra.html'),
-  fetchDocument('../projets/keywoz-shop.html', 'projets/keywoz-shop.html'),
+  fetchDocument('../projets/dash-safety.html', 'projets/dash-safety.html'),
   fetchDocument('../projets/bot-discord-claude.html', 'projets/bot-discord-claude.html'),
   fetchDocument('../projets/homelab.html', 'projets/homelab.html'),
   fetchDocument('../veille/veillePQC.html', 'veille/veillePQC.html'),
   fetchDocument('../e5/e5.html', 'e5/e5.html'),
   fetchDocument('../certifications/certifications.html', 'certifications/certifications.html')
-]).then(([data, homeDocument, vmDocument, shopDocument, botDocument, homelabDocument, watchDocument, e5Document, certificationDocument]) => {
+]).then(([data, homeDocument, vmDocument, dashDocument, botDocument, homelabDocument, watchDocument, e5Document, certificationDocument]) => {
   renderAbout(data, homeDocument);
   renderJourney(data.education, getExperiences());
   const internships = renderInternships();
-  const projects = getProjectSources(vmDocument, shopDocument, botDocument, homelabDocument);
+  const projects = getProjectSources(vmDocument, dashDocument, botDocument, homelabDocument);
   document.querySelector('#training-projects').innerHTML = projects.vmProjects.map(renderProjectCard).join('');
   document.querySelector('#personal-projects').innerHTML = projects.personalProjects.map(renderProjectCard).join('');
   renderSkills(data.skills);

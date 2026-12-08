@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0b0a">
+    <meta name="description" content="Dash-safety : un dashboard de cybersécurité auto-hébergé, avec un agent en Go et une interface React, relié à mon homelab Linux.">
+    <title>Dash-safety, mon dashboard de cybersécurité — Killian Hoyez</title>
+    <link rel="icon" type="image/jpeg" href="https://imgs.search.brave.com/HBXkOZFEcLMCjWeNFne8ZSruWmKytpFtZ07hPt8DIpE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9pLnBp/bmltZy5jb20vb3Jp/Z2luYWxzLzU1Lzgy/LzFhLzU1ODIxYTYy/YWY2NDJhYzE4MDdh/ODk4ODQ1OWQ3YzFl/LmpwZw">
+    <script>document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem('theme')}catch{}})()||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')</script>
+    <link rel="stylesheet" href="../assets/site.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">KH</span>Killian Hoyez</a>
+        <nav class="site-nav" aria-label="Navigation principale">
+          <a href="../dossier-bts/dossier-bts.html" data-en="BTS file">Dossier BTS</a>
+          <a href="../projets/projets.html" aria-current="page" data-en="Projects">Projets</a>
+          <a href="../parcours-professionnel/parcours-professionnel.html" data-en="Background">Parcours</a>
+          <a href="../veille/veille.html" data-en="Tech watch">Veille</a>
+          <a href="../assets/CV.pdf" target="_blank" rel="noopener noreferrer" data-en="Résumé ↗">CV ↗</a>
+        </nav>
+        <div class="header-tools">
+          <button class="icon-button" type="button" data-lang-toggle>EN</button>
+          <button class="icon-button" type="button" data-theme-toggle></button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section class="project-hero page-hero tile-field" aria-labelledby="page-title"><div class="wrap hero-layout"><div class="hero-copy"><nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html" aria-label="Accueil">~</a><span aria-hidden="true">/</span><a href="../projets/projets.html">projets</a><span aria-hidden="true">/</span><span aria-current="page">dash-safety</span></nav><h1 id="page-title" data-en="Building &lt;span&gt;Dash-safety.&lt;/span&gt;">Développer <span>Dash-safety.</span></h1><p class="hero-lede" data-en="A self-hosted cybersecurity dashboard: a Go agent watches a machine (resources, connections, ports, firewall, services, security log) and a React interface shows it all. One file to run, no data sent anywhere, and it already monitors my homelab.">Un dashboard de cybersécurité auto-hébergé : un agent en Go surveille une machine (ressources, connexions, ports, pare-feu, services, journal de sécurité) et une interface React affiche le tout. Un seul fichier à lancer, aucune donnée envoyée ailleurs, et il surveille déjà mon homelab.</p><p class="lang-note">The full article below is currently available in French only.</p><div class="hero-actions"><a class="button button-primary" href="#etape-1">Voir le projet <span aria-hidden="true">&#8595;</span></a><a class="button" href="https://hoyezkillian.github.io/Dash-safety/" target="_blank" rel="noopener noreferrer" data-en="Open the demo ↗">Ouvrir la démo <span aria-hidden="true">↗</span></a></div></div><aside class="hero-panel" aria-label="Repères du projet"><span class="panel-label">Projet / Personnel</span><div class="hero-stat"><strong>03</strong><span>étapes<br>documentées</span></div><div class="hero-metrics"><span><b>09</b> versions publiées</span><span><b>02</b> systèmes surveillés</span><span><b>04</b> captures</span></div><span class="panel-foot">Go · React · TypeScript<br>Projet personnel en cours, version 0.5.4</span></aside></div></section>
+      <section class="section project-detail" id="presentation" aria-labelledby="presentation-title"><div class="wrap"><div class="section-heading"><div><span class="section-number">PRÉSENTATION</span><p class="eyebrow">Objectif et architecture</p><h2 id="presentation-title" data-en="One dashboard for my machines">Un seul tableau de bord pour mes machines</h2></div><p class="section-note">Voir d'un coup d'œil si mes machines vont bien et si quelque chose de suspect s'y passe, avec un outil léger que j'héberge moi-même, au lieu de solutions lourdes comme Grafana ou Wazuh.</p></div><div class="project-overview"><p><strong>Technologies :</strong> Go, gopsutil, WMI, systemd, journalctl, React, TypeScript, Vite, Vitest, GitHub Actions, GitHub Pages.</p><p><strong>Architecture :</strong> sur chaque machine, un seul binaire Go collecte les mesures et les informations de sécurité, puis les sert par une API JSON protégée par jeton, sur <code>127.0.0.1:8484</code> uniquement. L'interface React est intégrée au binaire ; sur GitHub Pages, la même interface tourne en démo avec des données fictives. Mon <a href="homelab.html">homelab Linux</a> est le premier serveur surveillé, joint depuis mon PC par un tunnel SSH. Modules : Vue d'ensemble, Sécurité et Home Manager aujourd'hui, Twitch et Steam plus tard. Code source : <a href="https://github.com/hoyezkillian/Dash-safety" target="_blank" rel="noopener noreferrer">github.com/hoyezkillian/Dash-safety</a>.</p></div></div></section>
+
+      <section class="section section-contrast project-detail tile-field" id="etape-1" aria-labelledby="etape-1-title"><div class="wrap"><div class="section-heading"><div><span class="section-number">01 / INTERFACE</span><p class="eyebrow">Étape 1</p><h2 id="etape-1-title" data-en="Interface and online demo">Interface et démo en ligne</h2></div><p class="section-note">Un dashboard React avec des données fictives, publié automatiquement sur GitHub Pages.</p></div><div class="project-step-content">
+        <p class="project-objective"><strong>Objectif.</strong> <span class="objective-main">Je voulais d'abord une interface claire et une démo visible par tous, avant d'écrire la moindre ligne de collecte.</span> Les données fictives permettent de construire les pages sans dépendre de l'agent.</p>
+        <h3>Actions réalisées</h3>
+        <ol class="project-substeps">
+          <li><h4>Choisir la stack</h4><p>React et TypeScript avec Vite : le typage attrape les erreurs avant l'exécution. Toutes les pages lisent leurs données par un seul fichier, <code>api.ts</code>, qui choisit entre la démo et l'agent réel.</p></li>
+          <li><h4>Construire les pages</h4><p>Page d'accueil publique, Vue d'ensemble, Sécurité et Home Manager, avec la direction artistique de ce portfolio : thème clair et sombre, police mono pour les repères, décor en ASCII sur chaque page. Le vert est réservé à ce qui est « en direct », pour que l'œil aille vers les alertes.</p><figure><img src="../assets/projets/dash-safety/landing.jpg" alt="Page d'accueil publique de Dash-safety" loading="lazy"><figcaption>La page d'accueil publique : présentation, téléchargement et accès à la démo.</figcaption></figure></li>
+          <li><h4>Publier la démo</h4><p>Un workflow GitHub Actions vérifie le code (lint, tests Vitest, build) puis publie le site sur GitHub Pages à chaque push sur <code>main</code>.</p><figure><img src="../assets/projets/dash-safety/overview.jpg" alt="Vue d'ensemble de Dash-safety en mode démo" loading="lazy"><figcaption>Vue d'ensemble en mode démo : machines, graphiques CPU, alertes récentes et points à vérifier.</figcaption></figure></li>
+        </ol>
+        <aside class="project-overview" style="margin-top:32px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Points d'attention / difficultés rencontrées</h3><p><strong>Problème :</strong> la démo publique ne devait montrer aucune vraie donnée, alors que la même interface doit afficher les vraies mesures dans l'outil. <strong>Solution :</strong> sans adresse d'agent configurée, l'interface bascule seule sur des données fictives générées dans le navigateur ; avec, elle interroge l'agent.</p></aside>
+        <aside class="project-overview" style="margin-top:16px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Compétences mises en œuvre</h3><p>Développement d'une interface React en TypeScript, conception d'une direction artistique, tests unitaires avec Vitest, intégration continue et déploiement avec GitHub Actions.</p></aside>
+        <a class="button button-primary project-pdf" href="../assets/projets/dash-safety/Documentation-Dash-safety.pdf#page=5" target="_blank" rel="noopener noreferrer">Ouvrir la documentation (PDF) <span aria-hidden="true">↗</span></a>
+      </div></div></section>
+
+      <section class="section project-detail project-detail-light tile-field" id="etape-2" aria-labelledby="etape-2-title"><div class="wrap"><div class="section-heading"><div><span class="section-number">02 / AGENT GO</span><p class="eyebrow">Étape 2</p><h2 id="etape-2-title" data-en="A Go agent and real data">Un agent Go et de vraies données</h2></div><p class="section-note">La collecte des mesures, une API protégée et un seul fichier à lancer, sans installation.</p></div><div class="project-step-content">
+        <p class="project-objective"><strong>Objectif.</strong> <span class="objective-main">Je voulais brancher l'interface sur de vraies données, avec un outil qui se lance d'un double-clic et qui ne devient pas lui-même une faille.</span> J'ai découvert Go avec ce projet.</p>
+        <h3>Actions réalisées</h3>
+        <ol class="project-substeps">
+          <li><h4>Écrire l'agent et son API</h4><p>gopsutil pour le CPU, la RAM, les disques et le réseau, WMI pour la fiche des composants sous Windows. L'API n'écoute que sur <code>127.0.0.1</code>, exige un jeton aléatoire comparé en temps constant, contrôle l'en-tête <code>Host</code> contre le DNS rebinding et limite le CORS.</p></li>
+          <li><h4>Livrer un binaire unique</h4><p><code>go:embed</code> intègre l'interface dans le binaire, compilé pour Windows, Linux et macOS. Au lancement, une fenêtre propose de l'ouvrir comme une application ou dans le navigateur. Les versions sont publiées par GitHub Actions sur la page Releases.</p><figure><img src="../assets/projets/dash-safety/launcher.jpg" alt="Fenêtre de lancement de Dash-safety" loading="lazy"><figcaption>La fenêtre de lancement, avec les mesures en direct et le rappel « local uniquement ».</figcaption></figure></li>
+          <li><h4>Surveiller la sécurité</h4><p>Connexions et ports en écoute, pare-feu, antivirus, services importants et journal de sécurité : WMI et <code>wevtutil</code> sous Windows, systemd et <code>journalctl</code> sous Linux. L'agent en tire une liste de points à vérifier.</p><figure><img src="../assets/projets/dash-safety/security.jpg" alt="Page Sécurité de Dash-safety en mode démo" loading="lazy"><figcaption>La page Sécurité : compteurs, points à vérifier, journal filtrable, pare-feu et services.</figcaption></figure></li>
+        </ol>
+        <aside class="project-overview" style="margin-top:32px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Points d'attention / difficultés rencontrées</h3><p><strong>Problème :</strong> sur mon PC, les premières versions affichaient des informations fausses : barrettes de RAM portant toutes le même nom, ancien antivirus toujours déclaré à Windows après sa désinstallation. <strong>Solution :</strong> lire la bonne propriété WMI (<code>BankLabel</code>), signaler les antivirus fantômes comme des restes, et ajouter un test pour chaque cas.</p></aside>
+        <aside class="project-overview" style="margin-top:16px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Compétences mises en œuvre</h3><p>Programmation en Go, conception d'une API REST, authentification par jeton, protection contre le DNS rebinding, lecture d'informations système avec WMI, compilation croisée, publication de versions automatisée.</p></aside>
+        <a class="button button-primary project-pdf" href="../assets/projets/dash-safety/Documentation-Dash-safety.pdf#page=6" target="_blank" rel="noopener noreferrer">Ouvrir la documentation (PDF) <span aria-hidden="true">↗</span></a>
+      </div></div></section>
+
+      <section class="section section-contrast project-detail tile-field" id="etape-3" aria-labelledby="etape-3-title"><div class="wrap"><div class="section-heading"><div><span class="section-number">03 / HOMELAB</span><p class="eyebrow">Étape 3</p><h2 id="etape-3-title" data-en="Connecting my homelab">Relier mon homelab</h2></div><p class="section-note">L'agent tourne en service sur mon serveur Linux, et je le consulte depuis mon PC sans rien exposer.</p></div><div class="project-step-content">
+        <p class="project-objective"><strong>Objectif.</strong> <span class="objective-main">Je voulais surveiller mon homelab, un vieux portable devenu serveur Linux Mint, avec le même outil que mon PC.</span> Le serveur ne devait ouvrir aucun port de plus.</p>
+        <h3>Actions réalisées</h3>
+        <ol class="project-substeps">
+          <li><h4>Installer l'agent en service</h4><p>Un script télécharge la dernière version, crée un utilisateur système sans droits et un service systemd durci : système de fichiers en lecture seule, pas d'élévation de privilèges. L'agent démarre avec le serveur.</p></li>
+          <li><h4>Y accéder par tunnel SSH</h4><p>La page servie contient le jeton : l'agent reste donc sur <code>127.0.0.1</code>. Depuis mon PC, <code>ssh -N -L 8485:127.0.0.1:8484</code> relie un port local à l'agent, à travers la connexion SSH chiffrée par clé. Le détail du serveur est sur la page <a href="homelab.html">Monter mon homelab</a>.</p></li>
+          <li><h4>Corriger un bug trouvé sur le serveur</h4><p>Le premier affichage montrait de fausses alertes « pare-feu désactivé ». La correction est publiée en version 0.5.4, et un tutoriel du dépôt explique à chacun comment relier son propre serveur.</p></li>
+        </ol>
+        <aside class="project-overview" style="margin-top:32px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Points d'attention / difficultés rencontrées</h3><p><strong>Problème :</strong> <code>systemctl is-active</code> répond « inactive » aussi bien pour un service arrêté que pour un service non installé : firewalld et nftables apparaissaient comme des pare-feux coupés. <strong>Solution :</strong> lire <code>LoadState</code> avec <code>systemctl show</code> pour ignorer ce qui n'est pas installé, isoler la logique dans une fonction testée, publier la version 0.5.4.</p></aside>
+        <aside class="project-overview" style="margin-top:16px;padding:24px;border:1px solid var(--rule);background:rgb(250 250 246 / 3%);"><h3>Compétences mises en œuvre</h3><p>Déploiement d'un service systemd, principe du moindre privilège, tunnel SSH, diagnostic sur un vrai serveur, test unitaire de non-régression, rédaction d'une documentation.</p></aside>
+        <a class="button button-primary project-pdf" href="../assets/projets/dash-safety/Documentation-Dash-safety.pdf#page=9" target="_blank" rel="noopener noreferrer">Ouvrir la documentation (PDF) <span aria-hidden="true">↗</span></a>
+      </div></div></section>
+
+      <section class="section project-detail" id="securite" aria-labelledby="securite-title"><div class="wrap"><div class="section-heading"><div><span class="section-number">SÉCURITÉ</span><p class="eyebrow">Ce qu'il faut retenir</p><h2 id="securite-title" data-en="Lessons learned">Les leçons du projet</h2></div><p class="section-note">Un outil de cybersécurité ne doit pas devenir lui-même une porte d'entrée.</p></div><div class="project-overview"><p>Agent en lecture seule, qui écoute sur <code>127.0.0.1</code> par défaut, jeton aléatoire obligatoire, contrôle de l'en-tête Host et du CORS, aucun secret dans le code ni dans Git, service Linux sans droits, démo publique entièrement fictive. Sur le homelab, l'accès passe par un tunnel SSH, sans port ouvert.</p><p>Limites connues : pas encore de connexion par mot de passe ni de HTTPS, d'où l'usage en local ou par tunnel. Prochaines étapes : Docker et HTTPS sur un sous-domaine, puis un historique des événements et des alertes Discord ou e-mail.</p></div></div></section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© 2026 Killian Hoyez · Saint-Herblain</span>
+        <nav aria-label="Liens de pied de page">
+          <a href="../jury/jury.html" data-en="Jury view">Vue jury</a>
+          <a href="https://github.com/hoyezkillian" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/killian-hoyez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:hoyezkillian@gmail.com">E-mail</a>
+          <a href="#" data-en="Top ↑">Haut ↑</a>
+        </nav>
+      </div>
+    </footer>
+    <script src="projets.js"></script>
+    <script src="../assets/site.js" defer></script>
+  </body>
+</html>
