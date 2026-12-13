@@ -285,12 +285,13 @@ const renderWatch = (watchDocument) => {
 };
 
 const renderCertifications = (certificationDocument) => {
-  const status = plainText(required(certificationDocument, '.certification-card .section-number', 'certifications/certifications.html'));
-  const title = plainText(required(certificationDocument, '.certification-card h2', 'certifications/certifications.html'));
-  const description = plainText(required(certificationDocument, '.certification-card > p', 'certifications/certifications.html'));
-  document.querySelector('#certification-content').innerHTML = `
-    <article class="certification-card"><p class="journal-meta">${escapeHTML(status)}</p><h3>${escapeHTML(title)}</h3><p>${escapeHTML(description)}</p></article>
+  const items = [...certificationDocument.querySelectorAll('.cert-list > li:not(.is-muted)')];
+  document.querySelector('#certification-content').innerHTML = items.map((item) => {
+    const link = required(item, '.row-title', 'certifications/certifications.html');
+    return `
+    <article class="certification-card"><p class="journal-meta">${escapeHTML(plainText(required(item, '.row-meta', 'certifications/certifications.html')))}</p><h3>${escapeHTML(plainText(link))}</h3><p>${escapeHTML(plainText(required(item, '.row-desc', 'certifications/certifications.html')))}</p><p>${makeExternalAnchor(link.href, 'Vérifier le badge')}</p></article>
   `;
+  }).join('');
 };
 
 const renderContact = (data) => {
