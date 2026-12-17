@@ -125,7 +125,7 @@ const getProjectSources = (vmDocument, dashDocument, botDocument, homelabDocumen
   };
   const botProject = documentedProject(botDocument, 'projets/bot-discord-claude.html');
   const homelabProject = documentedProject(homelabDocument, 'projets/homelab.html');
-  const dashProject = documentedProject(dashDocument, 'projets/dash-safety.html');
+  const dashProject = documentedProject(dashDocument, 'projets/hune.html');
   return { vmProjects, personalProjects: [dashProject, homelabProject, botProject] };
 };
 
@@ -213,12 +213,12 @@ const renderJourney = (education, experiences) => {
 };
 
 const applicationLinks = {
-  'Création de sites': [['../projets/dash-safety.html#etape-1', 'Dash-safety']],
-  'Projets personnels': [['../projets/dash-safety.html', 'Dash-safety'], ['../projets/homelab.html', 'Homelab'], ['../projets/bot-discord-claude.html', 'Bot Discord']],
+  'Création de sites': [['../projets/hune.html#etape-1', 'Hune']],
+  'Projets personnels': [['../projets/hune.html', 'Hune'], ['../projets/homelab.html', 'Homelab'], ['../projets/bot-discord-claude.html', 'Bot Discord']],
   'TCP/IP': [['../projets/vm-infra.html#etape-1', 'Étape 1']],
   'DNS · DHCP': [['../projets/vm-infra.html#etape-1', 'Étape 1'], ['../projets/vm-infra.html#etape-2', 'Étape 2']],
   'Windows Server': [['../projets/vm-infra.html#etape-2', 'Étape 2']],
-  'Linux': [['../projets/vm-infra.html#etape-3', 'Étape 3'], ['../projets/bot-discord-claude.html#etape-1', 'Bot Discord'], ['../projets/homelab.html#etape-1', 'Homelab'], ['../projets/dash-safety.html#etape-3', 'Dash-safety']],
+  'Linux': [['../projets/vm-infra.html#etape-3', 'Étape 3'], ['../projets/bot-discord-claude.html#etape-1', 'Bot Discord'], ['../projets/homelab.html#etape-1', 'Homelab'], ['../projets/hune.html#etape-3', 'Hune']],
   'Virtualisation': [['../projets/vm-infra.html#etape-1', 'Étape 1']],
   'Active Directory': [['../projets/vm-infra.html#etape-2', 'Étape 2']],
   'GPO': [['../projets/vm-infra.html#etape-2', 'Étape 2']],
@@ -377,7 +377,7 @@ Promise.all([
   fetchText('../data/index.json', 'data/index.json').then((text) => JSON.parse(text)),
   fetchDocument('../index.html', 'index.html'),
   fetchDocument('../projets/vm-infra.html', 'projets/vm-infra.html'),
-  fetchDocument('../projets/dash-safety.html', 'projets/dash-safety.html'),
+  fetchDocument('../projets/hune.html', 'projets/hune.html'),
   fetchDocument('../projets/bot-discord-claude.html', 'projets/bot-discord-claude.html'),
   fetchDocument('../projets/homelab.html', 'projets/homelab.html'),
   fetchDocument('../veille/veillePQC.html', 'veille/veillePQC.html'),
